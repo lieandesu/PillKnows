@@ -14,3 +14,7 @@ export function loadCabinet(): CabinetItem[] {
 export function addToCabinet(item: CabinetItem): void {
   localStorage.setItem(KEY, JSON.stringify([item, ...loadCabinet()]))
 }
+
+export function removeFromCabinet(id: string): void {
+  localStorage.setItem(KEY, JSON.stringify(loadCabinet().filter((item) => item.id !== id)))
+}

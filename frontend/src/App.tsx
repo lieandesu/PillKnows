@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { addToCabinet, loadCabinet } from './cabinet'
+import { addToCabinet, loadCabinet, removeFromCabinet } from './cabinet'
 import { CabinetScreen } from './CabinetScreen'
 import { ConfirmScreen } from './ConfirmScreen'
 import { sampleMedicine } from './sample'
@@ -45,6 +45,11 @@ export default function App() {
     closeConfirm('cabinet')
   }
 
+  function remove(id: string) {
+    removeFromCabinet(id)
+    setItems(loadCabinet())
+  }
+
   return (
     <div className="mx-auto flex min-h-dvh max-w-xl flex-col px-5">
       <header className="flex flex-wrap items-center justify-between gap-x-4 py-4">
@@ -85,7 +90,9 @@ export default function App() {
             onCancel={() => closeConfirm('scan')}
           />
         )}
-        {screen.name === 'cabinet' && <CabinetScreen items={items} onAdd={() => setScreen({ name: 'scan' })} />}
+        {screen.name === 'cabinet' && (
+          <CabinetScreen items={items} onAdd={() => setScreen({ name: 'scan' })} onRemove={remove} />
+        )}
       </main>
 
       <footer className="mt-6 border-t border-line py-6 text-soft">
