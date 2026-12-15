@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+
+@theme {
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --color-page: #eef0f3;
+  --color-face: #ffffff;
+  --color-flap: #cfd5e0;
+  --color-line: #d5dae2;
+  --color-field: #7a8496;
+  --color-ink: #161c28;
+  --color-soft: #4a5466;
+  --color-carton: #1d3fa8;
+  --color-carton-dark: #163184;
+  --color-amber-bg: #fff3d6;
+  --color-amber-line: #b87503;
+  --color-amber-ink: #5f3b00;
+  --color-error: #9c1c1c;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    /* Smallest text in the app: 18px. Do not use text-sm or text-base. */
+    @apply bg-page font-sans text-lg text-ink;
+  }
+  h1:focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-carton);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn,
+  .btn-primary,
+  .btn-quiet {
+    @apply inline-flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-lg px-6 py-3 text-xl font-semibold transition-colors;
+  }
+  .btn-primary {
+    @apply bg-carton text-white hover:bg-carton-dark disabled:cursor-default disabled:bg-soft;
+  }
+  .btn-quiet {
+    @apply border border-field bg-face text-ink hover:bg-page;
+  }
+  .field {
+    @apply block min-h-14 w-full rounded-lg border border-field bg-face px-4 py-3 text-xl;
+  }
+  /* The folded top of a medicine box, seen from slightly above. */
+  .carton::before {
+    content: '';
+    display: block;
+    height: 16px;
+    background: var(--color-flap);
+    clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 100%, 0 100%);
+  }
+}
