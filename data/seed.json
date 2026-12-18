@@ -1,0 +1,51 @@
+{
+  "_note": "Every product here is a PLACEHOLDER so the pipeline can run. Replace them with products checked against real boxes, and give each one a source. Aliases need a source too.",
+  "products": [
+    {
+      "name": "PLACEHOLDER PRODUCT 1",
+      "dosage_form": "tablet",
+      "status": "UNVERIFIED",
+      "source": null,
+      "ingredients": [{ "name": "placeholder-ingredient-a", "strength_value": 10, "unit": "mg" }]
+    },
+    {
+      "name": "PLACEHOLDER PRODUCT 2",
+      "dosage_form": "capsule",
+      "status": "UNVERIFIED",
+      "source": null,
+      "ingredients": [{ "name": "placeholder-ingredient-b", "strength_value": 250, "unit": "mg" }]
+    },
+    {
+      "name": "PLACEHOLDER PRODUCT 3",
+      "dosage_form": "syrup",
+      "status": "UNVERIFIED",
+      "source": null,
+      "ingredients": [{ "name": "placeholder-ingredient-c", "strength_value": 5, "unit": "mg/5ml" }]
+    },
+    {
+      "name": "PLACEHOLDER PRODUCT 4",
+      "dosage_form": "tablet",
+      "status": "UNVERIFIED",
+      "source": null,
+      "ingredients": [
+        { "name": "placeholder-ingredient-a", "strength_value": 20, "unit": "mg" },
+        { "name": "placeholder-ingredient-d", "strength_value": 1, "unit": "g" }
+      ]
+    },
+    {
+      "name": "PLACEHOLDER PRODUCT 5",
+      "dosage_form": "cream",
+      "status": "UNVERIFIED",
+      "source": null,
+      "ingredients": [{ "name": "placeholder-ingredient-e", "strength_value": 1, "unit": "%" }]
+    }
+  ],
+  "aliases": [
+    {
+      "alias": "paracetamol",
+      "ingredient": "acetaminophen",
+      "status": "VERIFIED",
+      "source": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=paracetamol&search=2 and https://rxnav.nlm.nih.gov/REST/rxcui/161/properties.json (checked 2026-12-18: both names give RxCUI 161, ingredient acetaminophen)"
+    }
+  ]
+}
