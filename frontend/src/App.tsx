@@ -98,6 +98,11 @@ export default function App() {
       <footer className="mt-6 border-t border-line py-6 text-soft">
         PillTwin helps you keep a list of your medicines. It does not give medical advice. Ask a
         pharmacist or doctor about your medicines.
+        <span className="mt-4 block">
+          This product uses publicly available data from the U.S. National Library of Medicine
+          (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not
+          responsible for the product and does not endorse or recommend this or any other product.
+        </span>
       </footer>
     </div>
   )

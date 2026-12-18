@@ -24,6 +24,11 @@ with this file and report conflicts before coding.
 - `frontend/src/App.tsx` holds screen state. One file per screen. `ui.tsx` has shared parts.
 - `frontend/src/types.ts` and `api.ts` define what the backend must return.
 - Flag rules belong in the backend. The frontend only displays them.
+- `backend/app/`: `main.py` (routes), `normalize.py` (clean, salts, alias, RxNorm, fuzzy),
+  `flags.py` (the five reason codes), `gemini.py`, `rxnorm.py`, `seed.py` (read-only SQLite).
+- `data/seed.json` builds `data/seed.sqlite` via `data/build_db.py`. Placeholders only so far.
 
-## Commands (in `frontend/`)
-`npm run dev`, `npm run typecheck`, `npm run lint`, `npm run build`
+## Commands
+- `backend/`: `uv run uvicorn app.main:app --reload`, `uv run pytest`, `uv run ruff check . ../data`,
+  `uv run python ../data/build_db.py`
+- `frontend/`: `npm run dev`, `npm run typecheck`, `npm run lint`, `npm run build`
