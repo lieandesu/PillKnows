@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Try PillKnows</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 30%,#dcefe2,transparent 60%),#fcfaf3;color:#183b31;font:clamp(18px,1.65vw,28px)/1.4 system-ui;display:grid;place-items:center;min-height:100svh}
+main{width:min(92%,1220px);margin:4vh auto;display:grid;grid-template-columns:1.25fr 1fr;gap:5vw;align-items:center}
+header{display:flex;align-items:center;gap:.4em;font-size:1.5em;font-weight:850}
+header img{width:1.4em}
+h1{font:900 2.6em/1.06 system-ui;letter-spacing:-.045em;margin:.65em 0}
+em{font-style:normal;color:#146148;background:linear-gradient(transparent 82%,#f9cc77 82% 95%,transparent 95%)}
+ol{padding-left:1.3em}li{padding:.24em}
+aside{text-align:center;background:white;border-radius:2em;box-shadow:0 16px 60px #183b3117;padding:1.2em}
+aside img{display:block;width:100%;max-height:51vh;aspect-ratio:1;margin:auto}
+a{color:#146148;font-weight:750;overflow-wrap:anywhere}
+small{display:block;color:#50645c;font-size:.8em}
+@media(max-width:750px){main{grid-template-columns:1fr}h1{font-size:2em}aside img{max-height:32vh}}
+</style>
+<main>
+<section>
+<header><img src="/favicon.svg" alt="">PillKnows</header>
+<h1>What&rsquo;s inside<br>your <em>medicine?</em></h1>
+<ol>
+<li>Join the same Wi-Fi and scan the code.</li>
+<li>Try <b>Biogesic</b> under example labels.</li>
+<li>Confirm the example and explore the ingredient guide.</li>
+</ol>
+<small>No account needed. Use examples or public packaging only. PillKnows does not give medical advice.</small>
+</section>
+<aside><b>Scan to try PillKnows</b><img src="/join.svg" alt="QR code for the link below"><a href="/">{{URL}}</a></aside>
+</main>
+</html>

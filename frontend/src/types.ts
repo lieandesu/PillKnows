@@ -12,12 +12,17 @@ export interface Medicine {
   ingredients: Ingredient[]
 }
 
+export interface ScanResult extends Medicine {
+  review_lines?: string[] | null
+}
+
 export type FlagCode =
   | 'NAME_UNRESOLVED'
   | 'STRENGTH_MISSING'
   | 'STRENGTH_ODD'
   | 'FIELD_UNREADABLE'
   | 'SEED_MISMATCH'
+  | 'CATALOG_GAP'
 
 export interface Flag {
   code: FlagCode
@@ -27,10 +32,24 @@ export interface Flag {
 }
 
 export interface CabinetItem extends Medicine {
+  origin?: 'photo' | 'manual' | 'example'
+  resolutions?: (Resolution | null)[]
   id: string
   saved_at: string
   flags: Flag[]
   /** false when the checks could not run before saving */
   checked: boolean
   sample: boolean
+}
+
+export interface Resolution {
+  status: 'resolved' | 'unresolved' | 'candidates'
+  method: 'alias' | 'catalog' | 'rxnorm' | 'fuzzy' | null
+  ingredient: string | null
+  rxcui: string | null
+}
+export interface Checks {
+  label_source?: string | null
+  ingredients: (Resolution | null)[]
+  flags: Flag[]
 }

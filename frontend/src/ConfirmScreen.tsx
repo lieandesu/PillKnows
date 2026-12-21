@@ -1,239 +1,238 @@
-import { Plus } from 'lucide-react'
-import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import { Camera, CheckCircle2, PencilLine, Plus, Trash2, TriangleAlert } from 'lucide-react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { checkMedicine } from './api'
-import { sampleFlags } from './sample'
-import type { Flag, Medicine } from './types'
-import { FlagNotes, Notice, Title } from './ui'
+import { compare, labelSource } from './catalog'
+import type { CabinetItem, Checks, Medicine } from './types'
+import { Notice, Source, Title } from './ui'
 
 interface Props {
   initial: Medicine
-  source: 'photo' | 'manual' | 'sample'
-  photoUrl: string | null
-  onConfirm: (medicine: Medicine, flags: Flag[], checked: boolean) => void
+  source: NonNullable<CabinetItem['origin']>
+  photoUrl?: string
+  lines?: string[]
+  onConfirm: (medicine: Medicine, result: Checks | null) => void
   onCancel: () => void
+  onRetake: () => void
 }
-
-interface FormIngredient {
-  name: string
-  strength: string
-  unit: string
-  raw_text: string | null
-}
-
-/** The last finished check. flags is null when the check failed. */
-type CheckResult = { medicine: Medicine; flags: Flag[] | null }
-type CheckStatus = 'idle' | 'checking' | 'done' | 'failed'
-
-const isNumber = (text: string) => /^\d+(\.\d+)?$/.test(text.trim())
-const orNull = (text: string) => text.trim() || null
-
-const toForm = (item: Medicine['ingredients'][number]): FormIngredient => ({
-  name: item.name ?? '',
-  strength: item.strength_value?.toString() ?? '',
-  unit: item.unit ?? '',
-  raw_text: item.raw_text,
-})
-
-const blank: FormIngredient = { name: '', strength: '', unit: '', raw_text: null }
-
-export function ConfirmScreen({ initial, source, photoUrl, onConfirm, onCancel }: Props) {
-  const [product, setProduct] = useState(initial.product_name ?? '')
+const blank = { name: '', strength: '', unit: '', raw_text: null as string | null }
+const valid = (text: string) => /^\d+(\.\d+)?$/.test(text.trim()) && Number.isFinite(Number(text))
+export function ConfirmScreen({ initial, source, photoUrl, lines, onConfirm, onCancel, onRetake }: Props) {
+  const [name, setName] = useState(initial.product_name ?? '')
   const [form, setForm] = useState(initial.dosage_form ?? '')
-  const [ingredients, setIngredients] = useState<FormIngredient[]>(
-    initial.ingredients.length ? initial.ingredients.map(toForm) : [blank],
+  const [rows, setRows] = useState(() =>
+    initial.ingredients.length
+      ? initial.ingredients.map((i) => ({
+          name: i.name ?? '',
+          strength: i.strength_value?.toString() ?? '',
+          unit: i.unit ?? '',
+          raw_text: i.raw_text,
+        }))
+      : [blank],
   )
-  const [result, setResult] = useState<CheckResult | null>(null)
-  const [problem, setProblem] = useState<string | null>(null)
-
-  const medicine = useMemo<Medicine>(
+  const [result, setResult] = useState<{ label: Medicine; checks: Checks | null }>()
+  const [manual, setManual] = useState(false)
+  const [problem, setProblem] = useState('')
+  const label = useMemo<Medicine>(
     () => ({
-      product_name: orNull(product),
-      dosage_form: orNull(form),
-      ingredients: ingredients
-        .filter((item) => item.name.trim() || item.strength.trim() || item.unit.trim() || item.raw_text)
-        .map((item) => ({
-          name: orNull(item.name),
-          strength_value: isNumber(item.strength) ? Number(item.strength) : null,
-          unit: orNull(item.unit),
-          raw_text: item.raw_text,
-        })),
+      product_name: name.trim() || null,
+      dosage_form: form.trim() || null,
+      ingredients: rows.map((r) => ({
+        name: r.name.trim() || null,
+        strength_value: valid(r.strength) ? Number(r.strength) : null,
+        unit: r.unit.trim() || null,
+        raw_text: r.raw_text,
+      })),
     }),
-    [product, form, ingredients],
+    [name, form, rows],
   )
-  const isEmpty = !medicine.product_name && !medicine.ingredients.some((item) => item.name)
-
-  // Check again shortly after the last edit. The rules live in the backend.
+  const empty = !label.product_name && !label.ingredients.some((i) => i.name)
+  const checks = result?.label === label ? result.checks : undefined
+  const review = checks ?? compare(label)
+  const showReview = !empty || source === 'photo' || !!name || !!form || rows.some(r => r.strength || r.unit)
+  const issues = showReview ? review.flags : []
+  const busy = !empty && checks === undefined
   useEffect(() => {
-    if (source === 'sample' || isEmpty) return
+    if (empty) return
     const controller = new AbortController()
     const timer = setTimeout(() => {
-      checkMedicine(medicine, controller.signal)
-        .then((flags) => setResult({ medicine, flags }))
-        .catch(() => {
-          if (!controller.signal.aborted) setResult({ medicine, flags: null })
+      checkMedicine(label, controller.signal)
+        .then((data) => {
+          if (!controller.signal.aborted) setResult({ label, checks: data })
         })
-    }, 700)
+        .catch(() => {
+          if (!controller.signal.aborted) setResult({ label, checks: null })
+        })
+    }, 500)
     return () => {
       clearTimeout(timer)
       controller.abort()
     }
-  }, [medicine, isEmpty, source])
-
-  // A result only counts for the exact details it was run on, so old flags never linger.
-  let status: CheckStatus = 'checking'
-  let flags: Flag[] = []
-  if (source === 'sample') {
-    status = 'done'
-    flags = sampleFlags
-  } else if (isEmpty) {
-    status = 'idle'
-  } else if (result?.medicine === medicine) {
-    status = result.flags ? 'done' : 'failed'
-    flags = result.flags ?? []
+  }, [empty, label])
+  function mark(field: string) {
+    return issues.some(f => f.field === field)
+      ? { 'aria-describedby': 'review-' + field, className: 'uncertain' } : {}
   }
-
-  const flagsFor = (field: string) => flags.filter((flag) => flag.field === field)
-
-  function updateIngredient(index: number, change: Partial<FormIngredient>) {
-    setIngredients((items) => items.map((item, i) => (i === index ? { ...item, ...change } : item)))
+  function notes(field: string) {
+    const flags = issues.filter(f => f.field === field)
+    if (!flags.length) return null
+    return <div className="fieldHint" data-field={field} id={'review-' + field}>
+      <TriangleAlert size={19} aria-hidden="true" />
+      <div>{flags.map(f => <div key={f.code}>
+        <b>{f.code === 'FIELD_UNREADABLE' ? (field.endsWith('.unit') ? 'Missing unit' : 'Missing detail') :
+          f.code === 'STRENGTH_MISSING' ? 'Missing strength' :
+          f.code === 'SEED_MISMATCH' ? 'Different from the reference label' : 'Check this field'}</b>
+        {' '}{f.reason}
+      </div>)}</div>
+    </div>
   }
-
-  function submit(event: FormEvent) {
-    event.preventDefault()
-    if (isEmpty) return setProblem('Enter a medicine name or an ingredient first.')
-    if (ingredients.some((item) => item.strength.trim() && !isNumber(item.strength)))
-      return setProblem('One strength is not a number. Fix it or leave it blank.')
-    setProblem(null)
-    try {
-      onConfirm(medicine, flags, status === 'done')
-    } catch {
-      setProblem('This browser could not save the medicine. Its storage may be full, blocked or damaged.')
-    }
+  function enterManually() {
+    setManual(true)
+    setName('')
+    setForm('')
+    setRows([blank])
+    setProblem('')
+    document.getElementById('package-name')?.focus()
   }
-
+  function change(index: number, patch: Partial<typeof blank>) {
+    setRows(rows.map((r, i) => (i === index ? { ...r, ...patch } : r)))
+  }
+  function submit(e: FormEvent) {
+    e.preventDefault()
+    if (busy) return
+    if (empty) return setProblem('Enter the product name or an ingredient.')
+    if (rows.some((r) => r.strength.trim() && !valid(r.strength)))
+      return setProblem('Use a number like 2.5 for strength or leave it blank.')
+    onConfirm(label, checks ?? null)
+  }
+  const ref = labelSource(label)
   return (
-    <form onSubmit={submit} className="space-y-6" noValidate>
-      <div className="space-y-2">
-        <Title>{source === 'manual' ? 'Copy the details from the box' : 'Does this match the box?'}</Title>
-        <p className="text-xl text-soft">
-          {source === 'manual'
-            ? 'Leave anything you cannot read blank.'
-            : 'Compare each line with the box and fix anything that is wrong.'}
-        </p>
-      </div>
-
-      {source === 'sample' && (
-        <Notice title="Sample data">This is not a real medicine. Nothing here was read by AI.</Notice>
-      )}
-
-      {photoUrl && (
-        <img src={photoUrl} alt="Your photo of the medicine box" className="max-h-80 w-full rounded-lg bg-flap object-contain" />
-      )}
-
-      <div className="carton">
-        <div className="space-y-6 bg-face p-5">
-          <Field label="Name on the box" value={product} onChange={setProduct}>
-            <FlagNotes flags={flagsFor('product_name')} />
-          </Field>
-          <Field label="Form, such as tablet or syrup" value={form} onChange={setForm}>
-            <FlagNotes flags={flagsFor('dosage_form')} />
-          </Field>
-
-          {ingredients.map((item, index) => (
-            <fieldset key={index} className="space-y-4 border-t border-line pt-5">
-              <legend className="float-left mb-4 w-full text-xl font-semibold">
-                Ingredient {ingredients.length > 1 ? index + 1 : ''}
-              </legend>
-              {item.raw_text && (
-                <p className="clear-both text-soft">
-                  Text on the box: <span className="break-words text-ink">“{item.raw_text}”</span>
-                </p>
-              )}
-              <div className="clear-both">
-                <Field label="Ingredient name" value={item.name} onChange={(name) => updateIngredient(index, { name })}>
-                  <FlagNotes flags={flagsFor(`ingredients.${index}.name`)} />
-                </Field>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <Field
-                  label="Strength"
-                  value={item.strength}
-                  numeric
-                  invalid={item.strength.trim() !== '' && !isNumber(item.strength)}
-                  onChange={(strength) => updateIngredient(index, { strength })}
-                />
-                <Field label="Unit" value={item.unit} onChange={(unit) => updateIngredient(index, { unit })} />
-              </div>
-              <FlagNotes flags={flagsFor(`ingredients.${index}.strength`)} />
-            </fieldset>
-          ))}
-
-          <button type="button" className="btn-quiet w-full" onClick={() => setIngredients((items) => [...items, blank])}>
-            <Plus aria-hidden className="size-6" strokeWidth={2} />
-            Add another ingredient
-          </button>
+    <form data-checking={busy} className="stack" onSubmit={submit}>
+      <Title>Check the label</Title>
+      {source === 'example' ? (
+        <div className="tinted">
+          Example label · No photo was read.
+          {!initial.ingredients[0]?.strength_value && <p>The number was left blank to practice reviewing an unclear label.</p>}
+          {ref && <Source url={ref.url}>
+            {ref.name} · {ref.publisher}
+          </Source>}
         </div>
-      </div>
-
-      <div role="status">
-        {status === 'checking' && <p className="text-soft">Checking the details…</p>}
-        {status === 'done' && flags.length === 0 && (
-          <p>No reading problems found. Still compare with the box.</p>
-        )}
-        {status === 'done' && flags.length > 0 && (
-          <p>
-            {flags.length === 1 ? '1 thing to check' : `${flags.length} things to check`} above.
-            You can still save, and the notes stay with this medicine.
-          </p>
-        )}
-        {status === 'failed' && (
-          <Notice title="Our checks did not run">
-            The PillTwin server is not responding. You can still save after comparing with the box.
-          </Notice>
-        )}
-      </div>
-
-      <div className="space-y-3">
-        <p role="alert" className="font-semibold text-error">
-          {problem}
+      ) : (
+        <p>
+          {source === 'photo'
+            ? 'Photo readers can misread small print. Correct each line or try a clearer photo.'
+            : 'Copy the details as printed on your medicine.'}{' '}
+          Leave anything unclear blank.
         </p>
-        <button type="submit" className="btn-primary w-full" disabled={status === 'checking'}>
-          I compared it, save to cabinet
-        </button>
-        <button type="button" className="min-h-14 w-full cursor-pointer text-xl underline" onClick={onCancel}>
-          Cancel without saving
-        </button>
-      </div>
-    </form>
-  )
-}
-
-interface FieldProps {
-  label: string
-  value: string
-  onChange: (value: string) => void
-  numeric?: boolean
-  invalid?: boolean
-  children?: ReactNode
-}
-
-function Field({ label, value, onChange, numeric, invalid, children }: FieldProps) {
-  return (
-    <div className="space-y-2">
-      <label className="block space-y-1">
-        <span className="font-semibold">{label}</span>
+      )}
+      {showReview && <div className={ref && !issues.length ? 'matchBanner exact' : 'matchBanner'} role="status">
+        {ref && !issues.length ? <CheckCircle2 /> : <TriangleAlert />}
+        <div><b>{ref ? 'Exact catalog match' : 'Not an exact product match'}</b>
+          <p>{issues.length
+            ? 'Check the amber fields against the package. Leave unreadable details blank.'
+            : 'All label fields match a listed formulation. Check the photo or package before confirming.'}</p>
+        </div>
+      </div>}
+      {source === 'photo' && <div className="alternatives">
+        <button type="button" className="secondary" onClick={onRetake}><Camera />Retake photo</button>
+        {!manual && <button type="button" className="link" onClick={enterManually}><PencilLine />Enter manually</button>}
+      </div>}
+      {photoUrl && <img src={photoUrl} className="photo" alt="Your medicine label" />}
+      {!!lines?.length && (
+        <details className="transcript">
+          <summary>Compare with text read from photo</summary>
+          <p className="fine">Check against the photo before copying. This full transcript is temporary.</p>
+          <div tabIndex={0} role="region" aria-label="Photo transcript">{lines.join('\n')}</div>
+        </details>
+      )}
+      <label>
+        Name on the package
+        <input id="package-name" {...mark('product_name')} value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" />
+      </label>
+      {notes('product_name')}
+      {checks?.label_source && source !== 'example' && (
+        <Source url={checks.label_source}>Compare with the published formulation</Source>
+      )}
+      <label>
+        Form
         <input
-          className="field"
-          value={value}
-          autoComplete="off"
-          spellCheck={false}
-          inputMode={numeric ? 'decimal' : 'text'}
-          aria-invalid={invalid}
-          onChange={(event) => onChange(event.target.value)}
+          {...mark('dosage_form')}
+          placeholder="Tablet, capsule, syrup…"
+          value={form}
+          onChange={(e) => setForm(e.target.value)}
         />
       </label>
-      {invalid && <p className="text-error">Use numbers only</p>}
-      {children}
-    </div>
+      {notes('dosage_form')}
+      {rows.map((r, i) => (
+        <fieldset key={i} className="panel stack">
+          <div className="between">
+            <h2>Ingredient {i + 1}</h2>
+            {rows.length > 1 && (
+              <button
+                className="icon"
+                type="button"
+                aria-label={'Remove ingredient ' + (i + 1)}
+                onClick={() => setRows(rows.filter((_, j) => j !== i))}
+              >
+                <Trash2 size={20} />
+              </button>
+            )}
+          </div>
+          {r.raw_text && <p className="fine">Text read from photo · “{r.raw_text}”</p>}
+          <label>
+            Active ingredient
+            <input {...mark('ingredients.' + i + '.name')} value={r.name} onChange={(e) => change(i, { name: e.target.value })} />
+          </label>
+          {notes('ingredients.' + i + '.name')}
+          <div className="pair fields">
+            <label>
+              Strength
+              <input
+                {...mark('ingredients.' + i + '.strength')}
+                inputMode="decimal"
+                value={r.strength}
+                aria-invalid={!!r.strength && !valid(r.strength)}
+                onChange={(e) => change(i, { strength: e.target.value })}
+              />
+            </label>
+            <label>
+              Unit
+              <input
+                {...mark('ingredients.' + i + '.unit')}
+                placeholder="mg, mg/5 mL…"
+                value={r.unit}
+                onChange={(e) => change(i, { unit: e.target.value })}
+              />
+            </label>
+          </div>
+          {notes('ingredients.' + i + '.strength')}
+          {notes('ingredients.' + i + '.unit')}
+        </fieldset>
+      ))}
+      {notes('ingredients')}
+      <button className="link" type="button" onClick={() => setRows([...rows, blank])}>
+        <Plus />
+        Add another ingredient
+      </button>
+      <div aria-live="polite">
+        {busy ? (
+          'Checking the label…'
+        ) : checks === null ? (
+          <Notice title="Automatic checks unavailable">
+            Compare every detail yourself. Unmatched names won’t be linked.
+          </Notice>
+        ) : issues.length ? (
+          'Review the highlighted details before continuing.'
+        ) : (
+          'Confirm only what you can read on the label.'
+        )}
+      </div>
+      {problem && <p role="alert">{problem}</p>}
+      <button type="submit" className="primary" disabled={busy || empty}>
+        Confirm &amp; explain
+      </button>
+      <button type="button" className="link" onClick={onCancel}>
+        {source === 'photo' ? 'Try a different photo' : 'Cancel'}
+      </button>
+    </form>
   )
 }

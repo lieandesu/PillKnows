@@ -1,0 +1,69 @@
+
+.matchBanner,.fieldHint{display:flex;align-items:flex-start;gap:10px;background:#fff0cc;color:#694006;border:1px solid #e6b450;border-radius:16px;padding:14px}
+.matchBanner p,.fieldHint{color:#694006}
+.matchBanner.exact,.matchBanner.exact p{background:#e1f2e8;color:#10523b;border-color:#98cbb2}
+.fieldHint{font-size:.92em;margin-top:-8px;border-radius:12px;padding:10px 12px}
+.fieldHint b{display:block}
+input.uncertain{border:2px solid #b26c0e;background:#fffaf0}
+.marker{display:inline-grid;place-items:center;min-height:44px;min-width:44px;font-weight:800;font-size:.93em;color:#145b42;text-decoration:underline;text-underline-offset:3px;background:#e0f2e5;vertical-align:middle}
+.references{padding:16px;border-radius:18px;background:#f2f4eb}
+.references small{margin-top:4px}
+.mapLink{margin-top:14px}
+.practice .thumb{background:#ffedc2;color:#8d5508}
+
+.centers{display:flex;flex-wrap:wrap;gap:8px}
+.centers button{font-size:.9em;border:1px solid #9dbeb1;background:#fffefa;padding:8px 12px;border-radius:22px}
+.centers button b{display:grid;place-items:center;min-width:24px;min-height:24px;color:#18583e;background:#dcf3df;border-radius:50%}
+.centers button[aria-pressed=true]{color:#fff;background:#135d45;border-color:#135d45}
+.constellation{
+  isolation:isolate;position:relative;display:grid;grid-template-rows:1fr auto 1fr;
+  border:1px solid #b2d4c3;border-radius:32px;background-color:#eaf5eb;
+  background-image:radial-gradient(#7fb29655 1px,transparent 1px);
+  background-size:16px 16px;padding:16px 0;gap:36px;overflow:hidden
+}
+.constellation>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.constellation path{fill:none;stroke:#428266;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.satellites{display:flex;align-items:center;justify-content:space-around;min-height:102px}
+.medicineNode{
+  background:#fffefa;border:1px solid #bcdbca;box-shadow:0 4px #c2ddcc;
+  flex-direction:column;gap:3px;width:min(44%,205px);padding:10px 4px;border-radius:22px;
+  animation:appear .28s ease-out
+}
+.medicineNode:hover,.medicineNode:focus-visible{background:#fff2ce;border-color:#edb65e;transform:translateY(-3px)}
+.medicineNode>*{max-width:100%}
+.medicineNode .package{height:54px;width:54px}
+.medicineNode small{font-size:.82em;font-weight:700}
+.hub{
+  background:#10553e;justify-self:center;flex-direction:column;position:relative;
+  border-radius:50px;color:white;padding:13px 23px;gap:3px;max-width:86%;
+  min-width:min(168px,80%);box-shadow:0 0 0 5px #eaf5eb,0 0 0 7px #4c9274
+}
+.hub b{font-size:1.14em}
+.hub small,.hub svg{color:#fce2a7}
+.hub:hover{background:#0a4331}
+.shelf{padding-inline:6%}
+.shelf b{overflow-wrap:anywhere}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.metric{background:#e0efe2;border-radius:22px;padding:16px 12px;display:flex;flex-direction:column;gap:8px}
+.metric:nth-child(2){background:#ffedc8}
+.metric strong{font:900 2em/1 var(--round);letter-spacing:-.04em}
+.evidence details summary span{min-width:0}
+.evidence details summary small{font:400 1em/1.4 'Atkinson Hyperlegible Next Variable',sans-serif;margin-top:4px}
+.evidence table{width:100%;border-collapse:collapse;table-layout:fixed;margin-block:10px}
+.evidence td,.evidence th{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.evidence td.flag{background:#fff1cc;color:#744305}
+.evidence .flag div{font-weight:700}
+.evidence .flag svg{vertical-align:middle}
+.evidence .source{font-size:1em}
+.evidence .statNote{font-weight:700;color:var(--green)}
+@media(max-width:520px){
+  .metrics{grid-template-columns:1fr}
+  .metric{display:grid;grid-template-columns:27% 1fr;align-items:center;gap:4px 12px}
+  .metric strong{font-size:1.55em}
+  .evidence .panel{padding:15px}
+  .medicineNode{font-size:.94em}
+}
+@media(max-width:390px){
+  nav button{font-size:12px;letter-spacing:-.3px}
+  .alternatives button{font-size:.88em}
+}

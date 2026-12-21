@@ -1,56 +1,69 @@
-import { TriangleAlert } from 'lucide-react'
-import { useEffect, useRef, type ReactNode } from 'react'
-import type { Flag, FlagCode } from './types'
+import { ChevronRight, ExternalLink, TriangleAlert } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { Package } from './Artwork'
+import { nameOf, summary } from './knowledge'
+import type { CabinetItem, Flag } from './types'
 
-const flagTitles: Record<FlagCode, string> = {
-  NAME_UNRESOLVED: 'Check this name',
-  STRENGTH_MISSING: 'Strength is missing',
-  STRENGTH_ODD: 'Check this strength',
-  FIELD_UNREADABLE: 'Could not read this',
-  SEED_MISMATCH: 'Does not match our list',
-}
-
-/** Takes focus when a screen opens, so screen readers announce the change. */
 export function Title({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLHeadingElement>(null)
-  useEffect(() => {
-    window.scrollTo(0, 0)
-    ref.current?.focus({ preventScroll: true })
-  }, [])
-  return (
-    <h1 ref={ref} tabIndex={-1} className="text-3xl leading-tight font-semibold text-balance">
-      {children}
-    </h1>
-  )
+  return <h1>{children}</h1>
 }
-
 export function Notice({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="flex gap-3 rounded-lg border border-amber-line bg-amber-bg p-4 text-amber-ink">
-      <TriangleAlert aria-hidden className="mt-0.5 size-6 shrink-0" strokeWidth={2} />
-      <div className="min-w-0">
-        <p className="font-semibold">{title}</p>
+    <div className="notice" role="status">
+      <TriangleAlert size={21} />
+      <div>
+        <b>{title}</b>
         <div>{children}</div>
       </div>
     </div>
   )
 }
-
-function fieldName(field: string): string {
-  if (field === 'product_name') return 'Name on the box'
-  if (field === 'dosage_form') return 'Form'
-  const [, index, part] = field.split('.')
-  return `Ingredient ${Number(index) + 1} ${part}`
+const titles = {
+  CATALOG_GAP: 'Check against package',
+  NAME_UNRESOLVED: 'Check this name',
+  STRENGTH_MISSING: 'Missing strength',
+  STRENGTH_ODD: 'Check this strength',
+  FIELD_UNREADABLE: 'Missing detail',
+  SEED_MISMATCH: 'Different from the reference label',
 }
-
-/** showField names the field, for places where the note is not right under it. */
 export function FlagNotes({ flags, showField = false }: { flags: Flag[]; showField?: boolean }) {
-  return flags.map((flag) => (
-    <Notice
-      key={`${flag.field}-${flag.code}`}
-      title={showField ? `${fieldName(flag.field)}: ${flagTitles[flag.code].toLowerCase()}` : flagTitles[flag.code]}
-    >
-      {flag.reason}
-    </Notice>
-  ))
+  return (
+    <>
+      {flags.map((f) => {
+        const [, index, field] = f.field.split('.')
+        const prefix = !showField ? '' : index ? 'Ingredient ' + (Number(index) + 1) + ' ' + field + ' · '
+          : (f.field === 'product_name' ? 'Product' : f.field === 'dosage_form' ? 'Form' : 'Ingredients') + ' · '
+        return (
+          <Notice key={f.field + f.code} title={prefix + titles[f.code]}>
+            {f.reason}
+          </Notice>
+        )
+      })}
+    </>
+  )
+}
+export function MedicineRow({ item, open }: { item: CabinetItem; open: (m: CabinetItem) => void }) {
+  return (
+    <button className="row" onClick={() => open(item)}>
+      <span className="thumb">
+        <Package medicine={item} />
+      </span>
+      <span>
+        <b>{nameOf(item)}</b>
+        <small>
+          {item.sample ? 'Developer sample · ' : item.origin === 'example' ? 'Example · ' : ''}
+          {summary(item)}
+        </small>
+      </span>
+      <ChevronRight />
+    </button>
+  )
+}
+export function Source({ url, children }: { url: string; children: ReactNode }) {
+  return (
+    <a className="source" href={url} target="_blank" rel="noreferrer">
+      {children}
+      <ExternalLink size={17} />
+    </a>
+  )
 }

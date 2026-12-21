@@ -1,128 +1,111 @@
-import { useRef, useState } from 'react'
-import type { CabinetItem, Ingredient } from './types'
-import { FlagNotes, Notice, Title } from './ui'
+import { useState } from 'react'
+import { List, PanelsTopLeft, Plus } from 'lucide-react'
+import { Package } from './Artwork'
+import { nameOf } from './knowledge'
+import { Connections } from './Map'
+import { MedicineRow, Title } from './ui'
+import type { CabinetItem } from './types'
 
 interface Props {
-  items: CabinetItem[] | null
-  onAdd: () => void
-  onRemove: (id: string) => void
+  items: CabinetItem[]
+  open: (m: CabinetItem) => void
+  learn: (name: string) => void
+  add: () => void
+  showMap: () => void
 }
 
-const strength = (item: Ingredient) =>
-  item.strength_value === null
-    ? 'Strength not recorded'
-    : `${item.strength_value} ${item.unit ?? '(unit not recorded)'}`
-
-export function CabinetScreen({ items, onAdd, onRemove }: Props) {
+export function CabinetScreen({ items, open, learn, add, showMap }: Props) {
+  const [closed,setClosed] = useState(false)
+  const [list, setList] = useState(false)
+  const slots = Math.max(3, Math.ceil((items.length + 1) / 3) * 3)
   return (
-    <div className="space-y-6">
-      <Title>Your cabinet</Title>
-
-      {items === null && (
-        <Notice title="Your saved list could not be opened">
-          The data in this browser is damaged or blocked. PillTwin has not changed it.
-        </Notice>
-      )}
-      {items?.length === 0 && (
-        <p className="text-xl text-soft">Nothing saved yet. Medicines you confirm are kept in this browser.</p>
-      )}
-
-      {items && items.length > 0 && (
-        <ul className="space-y-6">
-          {items.map((item) => (
-            <li key={item.id} className="carton">
-              <div className="space-y-4 bg-face p-5">
-                <div>
-                  <h2 className="text-2xl leading-tight font-semibold break-words">
-                    {item.product_name ?? 'Name not recorded'}
-                  </h2>
-                  <p className="text-soft">{item.dosage_form ?? 'Form not recorded'}</p>
-                </div>
-                {item.sample && <p className="font-semibold">Sample data, not a real medicine</p>}
-                <ul className="divide-y divide-line border-y border-line">
-                  {item.ingredients.map((ingredient, index) => (
-                    <li key={index} className="py-3">
-                      <p className="break-words">{ingredient.name ?? 'Ingredient not recorded'}</p>
-                      <p className="text-xl font-semibold tabular-nums">{strength(ingredient)}</p>
-                    </li>
-                  ))}
-                </ul>
-                <FlagNotes flags={item.flags} showField />
-                {!item.checked && (
-                  <Notice title="Our checks did not run">These details were saved without being checked.</Notice>
-                )}
-                <RemoveButton item={item} onRemove={onRemove} />
-              </div>
-              <p className="bg-carton px-5 py-2 text-white">
-                Saved {new Date(item.saved_at).toLocaleDateString(undefined, { dateStyle: 'medium' })}
-              </p>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <button type="button" className="btn-primary w-full" onClick={onAdd}>
-        Add a medicine
-      </button>
-    </div>
-  )
-}
-
-function RemoveButton({ item, onRemove }: { item: CabinetItem; onRemove: (id: string) => void }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  const [failed, setFailed] = useState(false)
-  const name = item.product_name ?? item.ingredients.find((ingredient) => ingredient.name)?.name ?? 'this entry'
-
-  function remove() {
-    try {
-      onRemove(item.id)
-    } catch {
-      setFailed(true)
-      return
-    }
-    // This button is about to disappear, so move focus to the page title.
-    // The dialog must close first: nothing behind an open one can take focus.
-    dialog.current?.close()
-    document.querySelector('h1')?.focus()
-  }
-
-  return (
-    <>
-      <button
-        type="button"
-        className="btn-quiet w-full"
-        aria-label={`Remove ${name}`}
-        onClick={() => {
-          setFailed(false)
-          dialog.current?.showModal()
-        }}
-      >
-        Remove
-      </button>
-      <dialog
-        ref={dialog}
-        aria-labelledby={`remove-${item.id}`}
-        className="m-auto w-[calc(100%-2.5rem)] max-w-md rounded-lg bg-face p-5 text-ink backdrop:bg-ink/60"
-      >
-        <h2 id={`remove-${item.id}`} className="text-2xl leading-tight font-semibold break-words">
-          Remove {name} from your list?
-        </h2>
-        <p className="mt-2">
-          This only changes your PillTwin list and cannot be undone. It does not mean you should stop
-          taking a medicine.
-        </p>
-        <p role="alert" className="mt-2 font-semibold text-error">
-          {failed && 'This browser could not update your list. Nothing was removed.'}
-        </p>
-        <div className="mt-4 space-y-3">
-          <button type="button" className="btn-quiet w-full" onClick={() => dialog.current?.close()}>
-            Keep it
-          </button>
-          <button type="button" className="btn w-full bg-error text-white hover:bg-ink" onClick={remove}>
-            Remove from list
-          </button>
+    <div className="stack">
+      <div className="between">
+        <Title>My cabinet</Title>
+        <button className="icon solid" aria-label="Add a medicine" onClick={add}>
+          <Plus />
+        </button>
+      </div>
+      {items.length > 0 && (
+        <div className="between">
+          <p className="fine">Tap a medicine to revisit it.</p>
+          <div className="switch">
+            <button
+              className="icon"
+              aria-label="Shelf view"
+              aria-pressed={!list}
+              onClick={() => setList(false)}
+            >
+              <PanelsTopLeft />
+            </button>
+            <button
+              className="icon"
+              aria-label="List view"
+              aria-pressed={list}
+              onClick={() => setList(true)}
+            >
+              <List />
+            </button>
+          </div>
         </div>
-      </dialog>
-    </>
+      )}
+      {list ? (
+        items.map((m) => <MedicineRow key={m.id} item={m} open={open} />)
+      ) : (
+        <>
+        <button className="link" aria-expanded={!closed} onClick={()=>setClosed(!closed)}>{closed?'Open':'Close'} cabinet</button>
+        <div className={'cabinet'+(closed?' closed':'')} inert={closed}>
+          {Array.from({ length: slots / 3 }, (_, r) => (
+            <div className="shelf" key={r}>
+              {[0, 1, 2].map((offset) => {
+                const index = 3 * r + offset
+                const m = items[index]
+                return m ? (
+                  <button key={m.id} onClick={() => open(m)}>
+                    <Package medicine={m} />
+                    <b>{nameOf(m)}</b>
+                    {m.origin === 'example' || m.sample ? (
+                      <small>Example</small>
+                    ) : (
+                      <small>{m.dosage_form}</small>
+                    )}
+                  </button>
+                ) : index === items.length ? (
+                  <button key="add" onClick={add}>
+                    <span className="slot">
+                      <Plus />
+                    </span>
+                    Add
+                  </button>
+                ) : (
+                  <span key={offset} />
+                )
+              })}
+            </div>
+          ))}
+          <div className="handle" />
+        </div></>
+      )}
+      {!items.length ? (
+        <>
+          <h2>Give your medicines a home</h2>
+          <p>
+            Scan or enter a label, check the details, then add it here. Medicines stay in this browser.
+          </p>
+          <button className="primary" onClick={add}>
+            Add your first medicine
+          </button>
+        </>
+      ) : (
+        <>
+          <Connections items={items} open={open} learn={learn} />
+          <p className="fine">
+            Connections show matching ingredient names only. They don’t assess whether medicines can be
+            taken together.
+          </p>
+        </>
+      )}
+      <button className="secondary" onClick={showMap}>Explore the example map</button>
+    </div>
   )
 }

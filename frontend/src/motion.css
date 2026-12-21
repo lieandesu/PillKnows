@@ -1,0 +1,81 @@
+﻿.air {position:fixed;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse 24% 45% at 0 32%,#abe2b438,transparent),radial-gradient(ellipse 24% 48% at 100% 70%,#ffd07235,transparent)}
+.air svg {position:absolute;width:min(14vw,155px);top:10%;opacity:.24}
+.air svg+svg {right:0;top:22%;transform:rotate(180deg)}
+@media(max-width:960px){.air svg {opacity:.08;width:9vw}}
+main {position:relative}
+.receipt {position:fixed;z-index:20;bottom:calc(105px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;border-radius:24px;background:#20483b;color:white;padding:8px 18px;white-space:nowrap;pointer-events:none}
+.receipt .package {width:32px;height:40px}
+.cabinet {position:relative;overflow:hidden;perspective:950px}
+.cabinet:before,.cabinet:after {content:'';position:absolute;inset:0 50% 0 0;z-index:1;transform-origin:left;transform:rotateY(92deg);border:3px solid #945d33;border-radius:16px;background:radial-gradient(circle at 88% 50%,#754b2c 8px,transparent 9px),linear-gradient(120deg,#ffe6bf,#efbb82);box-shadow:inset 0 0 0 9px #ffdaaa,inset 0 0 0 12px #d29863}
+.cabinet:after {inset:0 0 0 50%;transform-origin:right;transform:rotateY(-92deg);background-position:right;background-image:radial-gradient(circle at 12% 50%,#754b2c 8px,transparent 9px),linear-gradient(120deg,#ffe6bf,#efbb82)}
+.cabinet.closed:before,.cabinet.closed:after {transform:none}
+.cabinet .shelf {background-image:linear-gradient(140deg,#ffffff52,transparent 60%,#9c66201c)}
+.graph[data-related=true],.nodes button[data-related=true],.shelf button:is(:hover,:focus-visible){background-color:#e1efdf;border-radius:16px}
+.graph[data-related=false],.graph[data-related=true] button[data-related=false]{opacity:.78}
+.glint {opacity:0;pointer-events:none}
+@keyframes drift {50%{transform:translateY(var(--lift,-7px)) rotate(var(--angle,2deg))}}
+@keyframes pulseFrame {50%{scale:1.035}}
+@keyframes gleam {0%,65%,100%{opacity:0;scale:.65}80%{opacity:1;scale:1}}
+@keyframes trail {to{stroke-dashoffset:-110}}
+@keyframes shade {50%{scale:.87;opacity:.55}}
+@keyframes sweep {0%,66%{opacity:0}70%{opacity:.65}92%,100%{transform:translateY(176px);opacity:0}}
+@keyframes riseIn {from{opacity:0;translate:0 9px}}
+@keyframes draw {from{scale:0 1}}
+@keyframes connect {from{scale:1 0}}
+@keyframes settle {from{opacity:0;scale:.86;translate:0 18px}72%{scale:1.025;translate:0 -2px}}
+@keyframes arrive {from{translate:70px -85px;scale:.55;rotate:16deg;opacity:0}75%{translate:0 3px}}
+@keyframes depart {to{translate:0 -12px;scale:.4;opacity:0}}
+@keyframes shimmer {to{background-position:-200% 0}}
+@media(prefers-reduced-motion:no-preference){
+.air g,.heroArt :is(.bottle,.pack,.loose,.disc),.stars>*,.air svg>path:last-child,.heroArt>ellipse,.corners,.package>g {transform-box:fill-box;transform-origin:center}
+.air g {--lift:-22px;--angle:10deg;animation:drift 14s ease-in-out infinite}
+.air g+g,.air svg+svg g {animation-delay:-6s}
+.air path[stroke-dasharray],.heroArt>path[stroke-dasharray]{animation:trail 38s linear infinite}
+.stars>*,.air svg>path:last-child {animation:gleam 5s ease-in-out -1s infinite}
+.stars path,.air svg+svg>path:last-child {animation-delay:-4s}
+.heroArt :is(.bottle,.pack,.loose,.disc){animation:drift 5s ease-in-out infinite;translate:var(--dx,0px) var(--dy,0px);transition:translate .45s ease-out}
+.heroArt .pack {animation-duration:6.8s;--angle:-3deg;translate:calc(var(--dx,0px)*-.6) calc(var(--dy,0px)*-.6)}
+.heroArt .loose {animation-duration:3.9s;--angle:6deg;--lift:-5px}
+.heroArt .disc {animation-duration:4.6s;--lift:-3px;--angle:-4deg}
+.heroArt>ellipse {animation:shade 5s infinite ease-in-out}
+.corners,.viewfinder div {animation:pulseFrame 4s infinite ease-in-out}
+.illustration .glint {animation:sweep 7s infinite}
+.illustration,.identity .package,.notice,.panel.stack:has(>.secondary){animation:settle .54s ease-out backwards}
+.intro h1>span {display:inline-block}
+.intro h1>span,.intro p,.actions>button,.actions .alternatives,.learning,.identity h1,.identity p,.nodes button,.photo,.scanner,.receipt,details[open]>:not(summary){animation:riseIn .32s ease-out backwards}
+.intro h1>span:last-child,.identity h1 {animation-delay:65ms}
+.intro p,.identity p {animation-delay:.12s}
+.actions>button,.learning {animation-delay:.16s}
+.actions .alternatives,.learning~.learning {animation-delay:.23s}
+.ink:after {transform-origin:left;animation:draw .46s .18s backwards}
+button,.graph,.arrow,.secondary svg,nav button svg {transition:translate .25s,scale .32s cubic-bezier(.2,1.8,.4,1),background-color .22s,opacity .2s,border-color .2s,box-shadow .22s,transform .2s}
+button:enabled:active {scale:.96;transition-duration:.08s}
+nav button[aria-current] svg {animation:settle .36s}
+.scan:hover,.row:hover {translate:0 -3px;box-shadow:0 7px 14px #214c361a}
+.scan:hover svg,.slot {animation:pulseFrame 1s infinite}
+.secondary:hover {border-color:#358362}
+.secondary:hover svg {translate:0 -3px}
+.row:hover .arrow {translate:4px}
+.row:hover .package>g,.shelf .package>g {--lift:-2px;animation:drift 4s ease-in-out infinite}
+.shelf button:nth-child(even) .package>g {animation-delay:-2s}
+.shelf button .package {animation:arrive .55s ease-out backwards}
+.removed .package {animation:depart .55s .24s forwards}
+.cabinet:before,.cabinet:after {transition:transform .56s cubic-bezier(.25,.72,.3,1)}
+.nodes:before,.nodes:after {transform-origin:top;animation:connect .34s .14s backwards}
+.nodes:after {animation-delay:.47s}
+form[data-checking=true] button[type=submit] {background-image:linear-gradient(110deg,transparent 30%,#ffffff52,transparent 70%);background-size:200% 100%;animation:shimmer 1.6s infinite linear}
+@supports (interpolate-size:allow-keywords){
+details::details-content {interpolate-size:allow-keywords;height:0;overflow:clip;transition:height .26s,content-visibility .26s allow-discrete}
+details[open]::details-content {height:auto}
+}
+}
+form[data-checking=true] [aria-live]:after {
+  content:"";
+  display:block;
+  margin-top:8px;
+  height:7px;
+  width:min(75%,18rem);
+  border-radius:6px;
+  background:linear-gradient(100deg,#cee5db 30%,#eef6ed,#cee5db 70%) 0 0/200% 100%;
+  animation:shimmer 1.6s infinite linear;
+}
