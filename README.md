@@ -1,7 +1,35 @@
 # PillKnows
 
+**Understand your medicine. Manage your care.**
+
 Photograph a package or enter its label, check each field, explore the ingredients and optionally
 save the medicine. PillKnows does not give medical advice.
+
+## MVP v2 in this workspace
+
+See the [progress checklist](MVP-V2.md). The existing hosted demo may be an earlier build.
+
+1. Open **Profiles** and choose or create a profile. All profiles share this browser.
+   They are separate records, accessible to anyone with access to the browser.
+2. Use **Scan** to upload a package, try an example or enter a label. Confirm the fields,
+   then choose **Add to My Cabinet**.
+3. In **Cabinet**, open a medicine and choose **Add schedule**. Copy existing instructions,
+   choose the times, dates and recurrence, then review and confirm. One schedule per medicine
+   supports multiple daily times. Changing it replaces the plan and keeps recorded history.
+4. Use **Today** to record taken, skipped or missed times. Past unrecorded times remain open.
+   Times follow the device clock. Reminders require the app to be running during the scheduled
+   minute. Optional browser alerts are under **Profiles → Settings**. There is no background
+   delivery guarantee or cross-device synchronization.
+5. Under **Inventory & expiration**, enter your own counts and low threshold.
+   Estimated supply assumes the same quantity per Taken record. A recount starts a new balance.
+   Expiration alerts appear within 30 days of the entered date.
+6. **Insights** shows ingredient connections, corrections, a seven-day summary of recorded
+   statuses and a private text export. The percentage excludes examples and unrecorded times.
+   Explore and Evidence are also available here.
+
+The first successful save migrates the previous local cabinet to **Me** at the same site address.
+Profile names, schedules, usage history and supply records stay in local browser storage.
+Clearing site data removes them. A downloaded summary contains personal details.
 
 ## Public demo
 
@@ -54,25 +82,25 @@ picker or upload. Do not send personal information over an insecure connection.
 ## Try the demo
 
 Without a Gemini key, manual entry and the sourced example labels still work.
-Choose Biogesic, confirm its details, and add it to My Cabinet. Repeat with Tempra Forte.
+Open Scan, choose Biogesic, confirm its details, and add it to My Cabinet. Repeat with Tempra Forte.
 Tap their shared ingredient. Both entries are marked as examples, separate from scans.
 
 In the current workspace build, open **Evidence** to see catalog coverage and compare
 four complete examples with copies missing a strength. Each comparison runs the browser
 catalog rules on existing text. It does not measure photo recognition accuracy.
-Choose **Review an unclear label** on Home to try correcting one yourself.
+Choose **Review an unclear label** on Scan to try correcting one yourself.
 The example map is separate from your cabinet.
 
 Ingredient guides live in `frontend/src/knowledge.ts`
 with publisher URLs. Product label references require a matching formulation. Connections are
 computed locally over confirmed label entries. Unknown or uncertain names may leave gaps.
-They are not a drug interaction check. Existing cabinets retain their original storage key.
+They are not a drug interaction check.
 Photos are temporary. Unsaved recent scans are held in memory until refresh.
 
 ## Checks
 
 - Backend, in `backend/`: `uv run pytest`, `uv run ruff check . ../data`
-- Frontend, in `frontend/`: `npm run typecheck`, `npm run lint`, `npm run build`
+- Frontend, in `frontend/`: `npm run typecheck`, `npm run lint`, `npm run test:care`, `npm run test:catalog`, `npm run build`
 - Browser tests, with both servers running on their default ports, in `frontend/`:
   install the test browser once with `npx playwright install chromium` or set `TEST_BROWSER`
   to an installed Chromium browser executable. Run `npm run test:e2e`. The camera test uses
