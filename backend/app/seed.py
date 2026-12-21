@@ -20,6 +20,7 @@ class SeedProduct:
     dosage_form: str | None
     status: str
     ingredients: list[SeedIngredient]
+    source: str | None = None
 
 
 @dataclass(frozen=True)
@@ -44,6 +45,7 @@ def load_seed(path: Path = DEFAULT_PATH) -> Seed:
                 name=name,
                 dosage_form=form,
                 status=status,
+                source=source,
                 ingredients=[
                     SeedIngredient(*row)
                     for row in db.execute(
@@ -53,8 +55,8 @@ def load_seed(path: Path = DEFAULT_PATH) -> Seed:
                     )
                 ],
             )
-            for product_id, name, form, status in db.execute(
-                "SELECT id, name, dosage_form, status FROM products"
+            for product_id, name, form, status, source in db.execute(
+                "SELECT id, name, dosage_form, status, source FROM products"
             )
         ]
         aliases = dict(db.execute("SELECT alias, ingredient FROM aliases").fetchall())

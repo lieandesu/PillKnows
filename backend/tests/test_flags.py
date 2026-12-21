@@ -77,6 +77,9 @@ def test_rxnorm_down_offers_close_names():
     [
         (500, "500 mg", True),
         (2.5, "2,5 mg", True),
+        (25, "2.5 mg", False),
+        (0.5, "5 mg", False),
+        (0.125, "0,125 mg", True),
         (1000, "1,000 mg", True),
         (0.25, "0.25mg", True),
         (5, "Each 5 ml contains 250 mg", True),
@@ -85,3 +88,8 @@ def test_rxnorm_down_offers_close_names():
 )
 def test_number_in_text(value, text, expected):
     assert number_in_text(value, text) is expected
+
+
+def test_no_ingredients():
+    medicine = med().model_copy(update={"ingredients": []})
+    assert ("FIELD_UNREADABLE", "ingredients") in codes(medicine)

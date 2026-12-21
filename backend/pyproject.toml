@@ -10,6 +10,12 @@ dependencies = [
   "httpx",
   "rapidfuzz",
   "google-genai",
+  "winrt-windows-media-ocr>=4!10.0.28000.3231 ; sys_platform == 'win32'",
+  "winrt-windows-graphics-imaging>=4!10.0.28000.3231 ; sys_platform == 'win32'",
+  "winrt-windows-storage-streams>=4!10.0.28000.3231 ; sys_platform == 'win32'",
+  "winrt-windows-globalization>=4!10.0.28000.3231 ; sys_platform == 'win32'",
+  "winrt-windows-foundation>=4!10.0.28000.3231 ; sys_platform == 'win32'",
+  "qrcode>=8,<9",
 ]
 
 [dependency-groups]

@@ -54,6 +54,15 @@ def resolve(text: str, seed: Seed, lookup: Lookup) -> Resolution:
     if name in seed.aliases:
         return Resolution(status="resolved", method="alias", ingredient=seed.aliases[name])
 
+    printed = clean(text)
+    if any(
+        printed == clean(i.name)
+        for product in seed.products
+        if product.status == "VERIFIED"
+        for i in product.ingredients
+    ):
+        return Resolution(status="resolved", method="catalog", ingredient=printed)
+
     rxnorm_available = True
     try:
         found = lookup(name)

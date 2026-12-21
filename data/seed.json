@@ -1,43 +1,1285 @@
 {
-  "_note": "Every product here is a PLACEHOLDER so the pipeline can run. Replace them with products checked against real boxes, and give each one a source. Aliases need a source too.",
+  "_note": "Published formulations for comparison only. Never infer unreadable label fields.",
   "products": [
     {
-      "name": "PLACEHOLDER PRODUCT 1",
-      "dosage_form": "tablet",
-      "status": "UNVERIFIED",
-      "source": null,
-      "ingredients": [{ "name": "placeholder-ingredient-a", "strength_value": 10, "unit": "mg" }]
-    },
-    {
-      "name": "PLACEHOLDER PRODUCT 2",
-      "dosage_form": "capsule",
-      "status": "UNVERIFIED",
-      "source": null,
-      "ingredients": [{ "name": "placeholder-ingredient-b", "strength_value": 250, "unit": "mg" }]
-    },
-    {
-      "name": "PLACEHOLDER PRODUCT 3",
-      "dosage_form": "syrup",
-      "status": "UNVERIFIED",
-      "source": null,
-      "ingredients": [{ "name": "placeholder-ingredient-c", "strength_value": 5, "unit": "mg/5ml" }]
-    },
-    {
-      "name": "PLACEHOLDER PRODUCT 4",
-      "dosage_form": "tablet",
-      "status": "UNVERIFIED",
-      "source": null,
+      "name": "Alaxan XTRA",
+      "dosage_form": "film-coated tablet",
+      "status": "VERIFIED",
+      "source": "https://assets.unilab.com.ph/uploads/Unilab/Alaxan_XTRA_PIL_28APR.pdf",
       "ingredients": [
-        { "name": "placeholder-ingredient-a", "strength_value": 20, "unit": "mg" },
-        { "name": "placeholder-ingredient-d", "strength_value": 1, "unit": "g" }
+        {
+          "name": "paracetamol",
+          "strength_value": 325,
+          "unit": "mg"
+        },
+        {
+          "name": "ibuprofen",
+          "strength_value": 200,
+          "unit": "mg"
+        }
       ]
     },
     {
-      "name": "PLACEHOLDER PRODUCT 5",
-      "dosage_form": "cream",
-      "status": "UNVERIFIED",
-      "source": null,
-      "ingredients": [{ "name": "placeholder-ingredient-e", "strength_value": 1, "unit": "%" }]
+      "name": "Algina",
+      "dosage_form": "oral suspension",
+      "status": "VERIFIED",
+      "source": "https://assets.unilab.com.ph/uploads/Common/Products/Algina/algina.pdf",
+      "ingredients": [
+        {
+          "name": "sodium alginate",
+          "strength_value": 500,
+          "unit": "mg/10 mL"
+        },
+        {
+          "name": "sodium bicarbonate",
+          "strength_value": 213,
+          "unit": "mg/10 mL"
+        },
+        {
+          "name": "calcium carbonate",
+          "strength_value": 325,
+          "unit": "mg/10 mL"
+        }
+      ]
+    },
+    {
+      "name": "Allecur P",
+      "dosage_form": "syrup (oral drops)",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-3987",
+      "ingredients": [
+        {
+          "name": "cetirizine hydrochloride",
+          "strength_value": 2.5,
+          "unit": "mg/mL"
+        }
+      ]
+    },
+    {
+      "name": "Allerheal",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-5427-12",
+      "ingredients": [
+        {
+          "name": "cetirizine hydrochloride",
+          "strength_value": 10,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Allerkid",
+      "dosage_form": "syrup",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-13729",
+      "ingredients": [
+        {
+          "name": "cetirizine dihydrochloride",
+          "strength_value": 5,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Allerkid",
+      "dosage_form": "syrup (oral drops)",
+      "status": "VERIFIED",
+      "source": "https://www.unilab.com.ph/products/allerkid?variant=drops-10ml",
+      "ingredients": [
+        {
+          "name": "cetirizine dihydrochloride",
+          "strength_value": 2.5,
+          "unit": "mg/mL"
+        }
+      ]
+    },
+    {
+      "name": "Allerta",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://www.unilab.com.ph/products/allerta?sku=22",
+      "ingredients": [
+        {
+          "name": "loratadine",
+          "strength_value": 10,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Alsium",
+      "dosage_form": "suspension",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-6836",
+      "ingredients": [
+        {
+          "name": "aluminum hydroxide",
+          "strength_value": 225,
+          "unit": "mg/5 mL"
+        },
+        {
+          "name": "magnesium hydroxide",
+          "strength_value": 200,
+          "unit": "mg/5 mL"
+        },
+        {
+          "name": "simethicone",
+          "strength_value": 25,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Amucsol",
+      "dosage_form": "oral solution",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-XY41480",
+      "ingredients": [
+        {
+          "name": "ambroxol hydrochloride",
+          "strength_value": 15,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Benadryl AH",
+      "dosage_form": "capsule",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-4620",
+      "ingredients": [
+        {
+          "name": "diphenhydramine hydrochloride",
+          "strength_value": 25,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Benadryl One",
+      "dosage_form": "film-coated tablet",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-XY49098",
+      "ingredients": [
+        {
+          "name": "cetirizine hydrochloride",
+          "strength_value": 10,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Biodol",
+      "dosage_form": "suspension (oral drops)",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-106-11",
+      "ingredients": [
+        {
+          "name": "paracetamol",
+          "strength_value": 100,
+          "unit": "mg/mL"
+        }
+      ]
+    },
+    {
+      "name": "Bioflu",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://www.unilab.com.ph/articles/yes-you-can-relieve-the-flu-without-taking-many-meds",
+      "ingredients": [
+        {
+          "name": "phenylephrine hcl",
+          "strength_value": 10,
+          "unit": "mg"
+        },
+        {
+          "name": "chlorphenamine maleate",
+          "strength_value": 2,
+          "unit": "mg"
+        },
+        {
+          "name": "paracetamol",
+          "strength_value": 500,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Bioflu Non-Drowsy",
+      "dosage_form": "capsule",
+      "status": "VERIFIED",
+      "source": "https://assets.unilab.com.ph/uploads/Common/Bioflu%20Non-Drowsy/Bioflu%20Non-Drowsy.pdf",
+      "ingredients": [
+        {
+          "name": "phenylephrine hcl",
+          "strength_value": 10,
+          "unit": "mg"
+        },
+        {
+          "name": "ibuprofen",
+          "strength_value": 200,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Biogesic",
+      "dosage_form": "syrup",
+      "status": "VERIFIED",
+      "source": "https://assets.unilab.com.ph/uploads/Unilab/2024_PIL/4_Biogesic_Syrup_Line_PIL.pdf",
+      "ingredients": [
+        {
+          "name": "paracetamol",
+          "strength_value": 120,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Biogesic",
+      "dosage_form": "syrup",
+      "status": "VERIFIED",
+      "source": "https://assets.unilab.com.ph/uploads/Unilab/2024_PIL/4_Biogesic_Syrup_Line_PIL.pdf",
+      "ingredients": [
+        {
+          "name": "paracetamol",
+          "strength_value": 250,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Biogesic",
+      "dosage_form": "syrup (oral drops)",
+      "status": "VERIFIED",
+      "source": "https://assets.unilab.com.ph/uploads/Unilab/2024_PIL/4_Biogesic_Syrup_Line_PIL.pdf",
+      "ingredients": [
+        {
+          "name": "paracetamol",
+          "strength_value": 100,
+          "unit": "mg/mL"
+        }
+      ]
+    },
+    {
+      "name": "Biogesic",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://www.unilab.com.ph/products/biogesic?sku=58",
+      "ingredients": [
+        {
+          "name": "paracetamol",
+          "strength_value": 500,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Bonamine",
+      "dosage_form": "chewable tablet",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-XY19867",
+      "ingredients": [
+        {
+          "name": "meclizine hydrochloride",
+          "strength_value": 12.5,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Bonamine",
+      "dosage_form": "chewable tablet",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-XY22028",
+      "ingredients": [
+        {
+          "name": "meclizine hydrochloride",
+          "strength_value": 25,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Bufen",
+      "dosage_form": "oral suspension",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-3563",
+      "ingredients": [
+        {
+          "name": "ibuprofen",
+          "strength_value": 100,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Buscopan",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-XY41205",
+      "ingredients": [
+        {
+          "name": "hyoscine n-butylbromide",
+          "strength_value": 10,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Buscopan Venus",
+      "dosage_form": "film-coated tablet",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-3039-01",
+      "ingredients": [
+        {
+          "name": "hyoscine-n-butylbromide",
+          "strength_value": 10,
+          "unit": "mg"
+        },
+        {
+          "name": "paracetamol",
+          "strength_value": 500,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Calmsaph",
+      "dosage_form": "chewable tablet",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-4115",
+      "ingredients": [
+        {
+          "name": "aluminum hydroxide",
+          "strength_value": 200,
+          "unit": "mg"
+        },
+        {
+          "name": "magnesium hydroxide",
+          "strength_value": 100,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Cetzy-10",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-XY37812",
+      "ingredients": [
+        {
+          "name": "cetirizine hydrochloride",
+          "strength_value": 10,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Decolgen Forte",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://www.unilab.com.ph/products/decolgen-forte",
+      "ingredients": [
+        {
+          "name": "phenylpropanolamine hcl",
+          "strength_value": 25,
+          "unit": "mg"
+        },
+        {
+          "name": "chlorphenamine maleate",
+          "strength_value": 2,
+          "unit": "mg"
+        },
+        {
+          "name": "paracetamol",
+          "strength_value": 500,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Dextrogen Plain",
+      "dosage_form": "syrup",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-4090-01",
+      "ingredients": [
+        {
+          "name": "dextromethorphan hydrobromide",
+          "strength_value": 10,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Diatabs",
+      "dosage_form": "capsule",
+      "status": "VERIFIED",
+      "source": "https://www.unilab.com.ph/products/diatabs",
+      "ingredients": [
+        {
+          "name": "loperamide",
+          "strength_value": 2,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Diatabs Advance",
+      "dosage_form": "softgel capsule",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-XY46907",
+      "ingredients": [
+        {
+          "name": "loperamide",
+          "strength_value": 2,
+          "unit": "mg"
+        },
+        {
+          "name": "simeticone",
+          "strength_value": 125,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Disudrin",
+      "dosage_form": "syrup",
+      "status": "VERIFIED",
+      "source": "https://www.unilab.com.ph/products/disudrin?sku=165",
+      "ingredients": [
+        {
+          "name": "phenylephrine hcl",
+          "strength_value": 5,
+          "unit": "mg/5 mL"
+        },
+        {
+          "name": "chlorphenamine maleate",
+          "strength_value": 1,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Disudrin",
+      "dosage_form": "syrup (oral drops)",
+      "status": "VERIFIED",
+      "source": "https://www.unilab.com.ph/products/disudrin?sku=165",
+      "ingredients": [
+        {
+          "name": "phenylephrine hcl",
+          "strength_value": 2.5,
+          "unit": "mg/mL"
+        },
+        {
+          "name": "chlorphenamine maleate",
+          "strength_value": 500,
+          "unit": "mcg/mL"
+        }
+      ]
+    },
+    {
+      "name": "Disudrin",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-XY46248",
+      "ingredients": [
+        {
+          "name": "phenylephrine hydrochloride",
+          "strength_value": 5,
+          "unit": "mg"
+        },
+        {
+          "name": "chlorphenamine maleate",
+          "strength_value": 1,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Dolan FP",
+      "dosage_form": "suspension",
+      "status": "VERIFIED",
+      "source": "https://www.unilab.com.ph/products/dolan?sku=170",
+      "ingredients": [
+        {
+          "name": "ibuprofen",
+          "strength_value": 100,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Dolan FP Forte",
+      "dosage_form": "suspension",
+      "status": "VERIFIED",
+      "source": "https://www.unilab.com.ph/products/dolan?sku=170",
+      "ingredients": [
+        {
+          "name": "ibuprofen",
+          "strength_value": 200,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Dolfenal",
+      "dosage_form": "film-coated tablet",
+      "status": "VERIFIED",
+      "source": "https://www.unilab.com.ph/products/dolfenal-250mg",
+      "ingredients": [
+        {
+          "name": "mefenamic acid",
+          "strength_value": 250,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Dylax",
+      "dosage_form": "enteric coated tablet",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-5494",
+      "ingredients": [
+        {
+          "name": "bisacodyl",
+          "strength_value": 5,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Expel",
+      "dosage_form": "syrup (oral drops)",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-13915",
+      "ingredients": [
+        {
+          "name": "ambroxol hydrochloride",
+          "strength_value": 6,
+          "unit": "mg/mL"
+        }
+      ]
+    },
+    {
+      "name": "Fast Relax",
+      "dosage_form": "capsule",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-12777-01",
+      "ingredients": [
+        {
+          "name": "ibuprofen",
+          "strength_value": 200,
+          "unit": "mg"
+        },
+        {
+          "name": "paracetamol",
+          "strength_value": 325,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Fevral Forte",
+      "dosage_form": "oral suspension",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-8283",
+      "ingredients": [
+        {
+          "name": "ibuprofen",
+          "strength_value": 200,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Gaviscon Double Action",
+      "dosage_form": "suspension",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-XY43337",
+      "ingredients": [
+        {
+          "name": "sodium alginate",
+          "strength_value": 500,
+          "unit": "mg/10 mL"
+        },
+        {
+          "name": "sodium bicarbonate",
+          "strength_value": 213,
+          "unit": "mg/10 mL"
+        },
+        {
+          "name": "calcium carbonate",
+          "strength_value": 325,
+          "unit": "mg/10 mL"
+        }
+      ]
+    },
+    {
+      "name": "Guaiflem",
+      "dosage_form": "syrup",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-1051-01",
+      "ingredients": [
+        {
+          "name": "guaifenesin",
+          "strength_value": 100,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Guiamed",
+      "dosage_form": "syrup",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-XY20266",
+      "ingredients": [
+        {
+          "name": "guaifenesin",
+          "strength_value": 100,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Iruden",
+      "dosage_form": "syrup",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-2911-03",
+      "ingredients": [
+        {
+          "name": "phenylephrine hydrochloride",
+          "strength_value": 12.5,
+          "unit": "mg/5 mL"
+        },
+        {
+          "name": "brompheniramine maleate",
+          "strength_value": 4,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Iruden",
+      "dosage_form": "syrup (oral drops)",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-2910-02",
+      "ingredients": [
+        {
+          "name": "phenylephrine hydrochloride",
+          "strength_value": 6.25,
+          "unit": "mg/mL"
+        },
+        {
+          "name": "brompheniramine maleate",
+          "strength_value": 2,
+          "unit": "mg/mL"
+        }
+      ]
+    },
+    {
+      "name": "Kremil-S",
+      "dosage_form": "chewable tablet",
+      "status": "VERIFIED",
+      "source": "https://www.unilab.com.ph/products/kremil-s",
+      "ingredients": [
+        {
+          "name": "aluminum hydroxide",
+          "strength_value": 178,
+          "unit": "mg"
+        },
+        {
+          "name": "magnesium hydroxide",
+          "strength_value": 233,
+          "unit": "mg"
+        },
+        {
+          "name": "simeticone",
+          "strength_value": 30,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Kremil-S Advance",
+      "dosage_form": "chewable tablet",
+      "status": "VERIFIED",
+      "source": "https://assets.unilab.com.ph/uploads/Common/Kremil-S%20Advance/Kremil-S%20Advance.pdf",
+      "ingredients": [
+        {
+          "name": "famotidine",
+          "strength_value": 10,
+          "unit": "mg"
+        },
+        {
+          "name": "calcium carbonate",
+          "strength_value": 800,
+          "unit": "mg"
+        },
+        {
+          "name": "magnesium hydroxide",
+          "strength_value": 165,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Loraped",
+      "dosage_form": "syrup",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-10695",
+      "ingredients": [
+        {
+          "name": "loratadine",
+          "strength_value": 5,
+          "unit": "mg/5 mL"
+        },
+        {
+          "name": "phenylephrine hydrochloride",
+          "strength_value": 5,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Medicol Advance 400",
+      "dosage_form": "softgel capsule",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-XY41760",
+      "ingredients": [
+        {
+          "name": "ibuprofen",
+          "strength_value": 400,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Neozep",
+      "dosage_form": "syrup",
+      "status": "VERIFIED",
+      "source": "https://assets.unilab.com.ph/uploads/Common/Products/NeozepDrops/neozep_syrup.pdf",
+      "ingredients": [
+        {
+          "name": "phenylephrine hcl",
+          "strength_value": 2.5,
+          "unit": "mg/5 mL"
+        },
+        {
+          "name": "chlorphenamine maleate",
+          "strength_value": 0.5,
+          "unit": "mg/5 mL"
+        },
+        {
+          "name": "paracetamol",
+          "strength_value": 125,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Neozep Forte",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://assets.unilab.com.ph/uploads/Common/Products/NeozepDrops/neozep_syrup.pdf",
+      "ingredients": [
+        {
+          "name": "phenylephrine hcl",
+          "strength_value": 10,
+          "unit": "mg"
+        },
+        {
+          "name": "chlorphenamine maleate",
+          "strength_value": 2,
+          "unit": "mg"
+        },
+        {
+          "name": "paracetamol",
+          "strength_value": 500,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Neozep Z+ Forte",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://www.unilab.com.ph/products/neozep-z-plus-forte?sku=342",
+      "ingredients": [
+        {
+          "name": "phenylephrine hcl",
+          "strength_value": 10,
+          "unit": "mg"
+        },
+        {
+          "name": "chlorphenamine maleate",
+          "strength_value": 2,
+          "unit": "mg"
+        },
+        {
+          "name": "paracetamol",
+          "strength_value": 325,
+          "unit": "mg"
+        },
+        {
+          "name": "zinc",
+          "strength_value": 10,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Neozep Z+ Non-Drowsy",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://assets.unilab.com.ph/uploads/Common/Neozep%20Non-Drowsy/Neozep_Z_plus_Non-Drowsy_PIL_517.pdf",
+      "ingredients": [
+        {
+          "name": "phenylephrine hcl",
+          "strength_value": 10,
+          "unit": "mg"
+        },
+        {
+          "name": "paracetamol",
+          "strength_value": 325,
+          "unit": "mg"
+        },
+        {
+          "name": "zinc",
+          "strength_value": 10,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "No-Drowse Decolgen",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://assets.unilab.com.ph/uploads/Common/Products/Decolgen-No-Drowse/No-Drowse_Decolgen.pdf",
+      "ingredients": [
+        {
+          "name": "phenylpropanolamine hcl",
+          "strength_value": 25,
+          "unit": "mg"
+        },
+        {
+          "name": "paracetamol",
+          "strength_value": 500,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Novamol",
+      "dosage_form": "suspension",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-683",
+      "ingredients": [
+        {
+          "name": "paracetamol",
+          "strength_value": 125,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Paranat",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-8781-04",
+      "ingredients": [
+        {
+          "name": "paracetamol",
+          "strength_value": 500,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Remol 500",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-15192",
+      "ingredients": [
+        {
+          "name": "paracetamol",
+          "strength_value": 500,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Rexidol Forte",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-XY46238",
+      "ingredients": [
+        {
+          "name": "paracetamol",
+          "strength_value": 500,
+          "unit": "mg"
+        },
+        {
+          "name": "caffeine",
+          "strength_value": 65,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Ryvel",
+      "dosage_form": "film-coated tablet",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-XY49368",
+      "ingredients": [
+        {
+          "name": "cetirizine",
+          "strength_value": 10,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Saridon Triple Action",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-XY36639",
+      "ingredients": [
+        {
+          "name": "paracetamol",
+          "strength_value": 250,
+          "unit": "mg"
+        },
+        {
+          "name": "propyphenazone",
+          "strength_value": 150,
+          "unit": "mg"
+        },
+        {
+          "name": "caffeine",
+          "strength_value": 50,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Solmux",
+      "dosage_form": "capsule",
+      "status": "VERIFIED",
+      "source": "https://assets.unilab.com.ph/uploads/Common/Products/Solmux/Solmux-Capsule-PIL.pdf",
+      "ingredients": [
+        {
+          "name": "carbocisteine",
+          "strength_value": 500,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Solmux",
+      "dosage_form": "syrup",
+      "status": "VERIFIED",
+      "source": "https://assets.unilab.com.ph/uploads/Common/Products/Solmux/Solmux-Capsule-PIL.pdf",
+      "ingredients": [
+        {
+          "name": "carbocisteine",
+          "strength_value": 100,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Solmux",
+      "dosage_form": "syrup",
+      "status": "VERIFIED",
+      "source": "https://assets.unilab.com.ph/uploads/Common/Products/Solmux/Solmux-Capsule-PIL.pdf",
+      "ingredients": [
+        {
+          "name": "carbocisteine",
+          "strength_value": 200,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Solmux",
+      "dosage_form": "syrup (oral drops)",
+      "status": "VERIFIED",
+      "source": "https://assets.unilab.com.ph/uploads/Common/Products/Solmux/Solmux-Capsule-PIL.pdf",
+      "ingredients": [
+        {
+          "name": "carbocisteine",
+          "strength_value": 40,
+          "unit": "mg/mL"
+        }
+      ]
+    },
+    {
+      "name": "Solmux Advance",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://www.unilab.com.ph/products/solmux-advance?sku=496",
+      "ingredients": [
+        {
+          "name": "carbocisteine",
+          "strength_value": 500,
+          "unit": "mg"
+        },
+        {
+          "name": "zinc",
+          "strength_value": 5,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Solmux Forte",
+      "dosage_form": "suspension",
+      "status": "VERIFIED",
+      "source": "https://assets.unilab.com.ph/uploads/Common/Products/Solmux/Solmux-Capsule-PIL.pdf",
+      "ingredients": [
+        {
+          "name": "carbocisteine",
+          "strength_value": 500,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Strepsils Chesty Cough",
+      "dosage_form": "lozenge",
+      "status": "VERIFIED",
+      "source": "https://www.strepsils.com.ph/our-lozenges/strepsils-chesty-cough-6s/",
+      "ingredients": [
+        {
+          "name": "ambroxol hydrochloride",
+          "strength_value": 15,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Strepsils Dry Cough",
+      "dosage_form": "lozenge",
+      "status": "VERIFIED",
+      "source": "https://www.strepsils.com.ph/our-lozenges/strepsils-dry-cough-6s/",
+      "ingredients": [
+        {
+          "name": "dextromethorphan hydrobromide",
+          "strength_value": 5,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Strepsils Extra Strong",
+      "dosage_form": "lozenge",
+      "status": "VERIFIED",
+      "source": "https://www.strepsils.com.ph/our-lozenges/strepsils-extra-strong-8s/",
+      "ingredients": [
+        {
+          "name": "dichlorobenzyl alcohol",
+          "strength_value": 1.2,
+          "unit": "mg"
+        },
+        {
+          "name": "amylmetacresol",
+          "strength_value": 600,
+          "unit": "mcg"
+        }
+      ]
+    },
+    {
+      "name": "Strepsils Honey Lemon",
+      "dosage_form": "lozenge",
+      "status": "VERIFIED",
+      "source": "https://www.strepsils.com.ph/our-lozenges/strepsils-honey-lemon-8s/",
+      "ingredients": [
+        {
+          "name": "dichlorobenzyl alcohol",
+          "strength_value": 1.2,
+          "unit": "mg"
+        },
+        {
+          "name": "amylmetacresol",
+          "strength_value": 600,
+          "unit": "mcg"
+        }
+      ]
+    },
+    {
+      "name": "Strepsils Max Pro",
+      "dosage_form": "lozenge",
+      "status": "VERIFIED",
+      "source": "https://www.strepsils.com.ph/our-lozenges/strepsils-max-pro-16s/",
+      "ingredients": [
+        {
+          "name": "flurbiprofen",
+          "strength_value": 8.75,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Strepsils Orange with Vitamin C",
+      "dosage_form": "lozenge",
+      "status": "VERIFIED",
+      "source": "https://www.strepsils.com.ph/our-lozenges/strepsils-orange-with-vitamin-c-24s/",
+      "ingredients": [
+        {
+          "name": "dichlorobenzyl alcohol",
+          "strength_value": 1.2,
+          "unit": "mg"
+        },
+        {
+          "name": "amylmetacresol",
+          "strength_value": 600,
+          "unit": "mcg"
+        },
+        {
+          "name": "ascorbic acid",
+          "strength_value": 100,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Strepsils Sugar Free Lemon",
+      "dosage_form": "lozenge",
+      "status": "VERIFIED",
+      "source": "https://www.strepsils.com.ph/our-lozenges/strepsils-sugar-free-lemon-6s/",
+      "ingredients": [
+        {
+          "name": "dichlorobenzyl alcohol",
+          "strength_value": 1.2,
+          "unit": "mg"
+        },
+        {
+          "name": "amylmetacresol",
+          "strength_value": 600,
+          "unit": "mcg"
+        }
+      ]
+    },
+    {
+      "name": "Strepsils Warm Sensation Ginger",
+      "dosage_form": "lozenge",
+      "status": "VERIFIED",
+      "source": "https://www.strepsils.com.ph/our-lozenges/strepsils-warm-sensation-8s/",
+      "ingredients": [
+        {
+          "name": "dichlorobenzyl alcohol",
+          "strength_value": 1.2,
+          "unit": "mg"
+        },
+        {
+          "name": "amylmetacresol",
+          "strength_value": 600,
+          "unit": "mcg"
+        }
+      ]
+    },
+    {
+      "name": "Tempra Blizz",
+      "dosage_form": "effervescent tablet",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-XY48911",
+      "ingredients": [
+        {
+          "name": "paracetamol",
+          "strength_value": 500,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Tempra Blizz",
+      "dosage_form": "granules for solution",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-XY48940",
+      "ingredients": [
+        {
+          "name": "paracetamol",
+          "strength_value": 500,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Tempra Forte",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-X2535",
+      "ingredients": [
+        {
+          "name": "paracetamol",
+          "strength_value": 500,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Tempracof",
+      "dosage_form": "syrup",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-XY46459",
+      "ingredients": [
+        {
+          "name": "ambroxol hydrochloride",
+          "strength_value": 15,
+          "unit": "mg/5 mL"
+        }
+      ]
+    },
+    {
+      "name": "Tuseran Forte",
+      "dosage_form": "capsule",
+      "status": "VERIFIED",
+      "source": "https://www.unilab.com.ph/products/tuseran-forte/",
+      "ingredients": [
+        {
+          "name": "dextromethorphan hbr",
+          "strength_value": 15,
+          "unit": "mg"
+        },
+        {
+          "name": "phenylpropanolamine",
+          "strength_value": 25,
+          "unit": "mg"
+        },
+        {
+          "name": "paracetamol",
+          "strength_value": 325,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "United Home Supracid",
+      "dosage_form": "tablet",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRHR-540",
+      "ingredients": [
+        {
+          "name": "sodium bicarbonate",
+          "strength_value": 325,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "name": "Virlix",
+      "dosage_form": "oral solution",
+      "status": "VERIFIED",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DR-XY23546",
+      "ingredients": [
+        {
+          "name": "cetirizine dihydrochloride",
+          "strength_value": 1,
+          "unit": "mg/mL"
+        }
+      ]
     }
   ],
   "aliases": [
@@ -45,7 +1287,7 @@
       "alias": "paracetamol",
       "ingredient": "acetaminophen",
       "status": "VERIFIED",
-      "source": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=paracetamol&search=2 and https://rxnav.nlm.nih.gov/REST/rxcui/161/properties.json (checked 2026-12-18: both names give RxCUI 161, ingredient acetaminophen)"
+      "source": "https://www.fda.gov/drugs/safe-use-over-counter-pain-relievers-and-fever-reducers/acetaminophen"
     }
   ]
 }
