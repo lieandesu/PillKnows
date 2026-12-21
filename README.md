@@ -1,9 +1,28 @@
-# PillTwin
+# PillKnows
 
-Keep a list of your medicines by photographing the box, checking what was read, and saving it.
-PillTwin does not give medical advice.
+Photograph a package or enter its label, check each field, explore the ingredients and optionally
+save the medicine. PillKnows does not give medical advice.
 
-The cabinet is stored only in your browser. Photos go to Google Gemini to be read; ingredient
+## Public demo
+
+Open [PillKnows](https://pillknows.brainycinch2.chatgpt.site/) or share the
+[QR screen](https://pillknows.brainycinch2.chatgpt.site/join/). Anyone with the link
+can visit before, during or after the hackathon. No laptop server or login is needed.
+
+The public version reads English photos in the browser using Tesseract.js and checks exact
+names against the built-in catalog and guides. It downloads the reader on the first scan.
+It never sends photos or typed label details to the Python backend, Gemini or RxNorm.
+Compare every field with the original label. Cabinets are separate for each browser and site address.
+
+Run `npm ci` and `npm run build:public` in `frontend/` to produce `dist-public/`.
+For the public browser tests, set `TEST_PUBLIC=1` and run `npm run test:e2e` after building.
+The tests start their own preview. Rebuild and redeploy the static output to update the public site.
+If the public address changes, update `frontend/public-assets.mjs`, the QR test and
+`docs/pillknows-qr.svg` together.
+
+## Local version
+
+The cabinet is stored only in your browser. The Windows reader processes photos on the backend computer. The optional Gemini reader sends photos to Google. Ingredient
 names go to the US National Library of Medicine's RxNorm service to be matched.
 
 ## Run it
@@ -14,7 +33,7 @@ Needs Node 24 and [uv](https://docs.astral.sh/uv/). Use two terminals.
 
 ```
 cd backend
-copy .env.example .env        # then put your Gemini API key in .env
+copy .env.example .env        # Windows English OCR by default. For cloud OCR set PHOTO_READER=gemini and fill in the key.
 uv sync
 uv run python ../data/build_db.py
 uv run uvicorn app.main:app --reload
@@ -28,23 +47,72 @@ npm install
 npm run dev
 ```
 
-To try it on a phone on the same Wi-Fi, run `npm run dev -- --host` and open the Network address
-it prints. Without a Gemini key, typing a medicine in still works; photo scans show a setup error.
+For a phone preview on trusted Wi-Fi, run `npm run dev -- --host` and open the Network address
+it prints. Live camera preview needs HTTPS or localhost. On plain HTTP use the device camera
+picker or upload. Do not send personal information over an insecure connection.
+
+## Try the demo
+
+Without a Gemini key, manual entry and the sourced example labels still work.
+Choose Biogesic, confirm its details, and add it to My Cabinet. Repeat with Tempra Forte.
+Tap their shared ingredient. Both entries are marked as examples, separate from scans.
+
+In the current workspace build, open **Evidence** to see catalog coverage and compare
+four complete examples with copies missing a strength. Each comparison runs the browser
+catalog rules on existing text. It does not measure photo recognition accuracy.
+Choose **Review an unclear label** on Home to try correcting one yourself.
+The example map is separate from your cabinet.
+
+Ingredient guides live in `frontend/src/knowledge.ts`
+with publisher URLs. Product label references require a matching formulation. Connections are
+computed locally over confirmed label entries. Unknown or uncertain names may leave gaps.
+They are not a drug interaction check. Existing cabinets retain their original storage key.
+Photos are temporary. Unsaved recent scans are held in memory until refresh.
 
 ## Checks
 
 - Backend, in `backend/`: `uv run pytest`, `uv run ruff check . ../data`
 - Frontend, in `frontend/`: `npm run typecheck`, `npm run lint`, `npm run build`
+- Browser tests, with both servers running on their default ports, in `frontend/`:
+  install the test browser once with `npx playwright install chromium` or set `TEST_BROWSER`
+  to an installed Chromium browser executable. Run `npm run test:e2e`. The camera test uses
+  a simulated device and an error response, and sends no photos to Google.
 
-## Seed data
+## Philippine OTC catalog
 
-`data/seed.json` holds 5 PLACEHOLDER products marked UNVERIFIED, so the pipeline can run.
-Replace them with products checked against real boxes and give each a `source`. After editing,
-rebuild with `uv run python ../data/build_db.py` (from `backend/`) and restart the backend.
-The build refuses VERIFIED entries without a source.
+`data/seed.json` contains 80 formulations under 68 product names for the public demo.
+Open **Explore** to search by brand or ingredient, browse all labels and open each source.
+The catalog includes 41 formulations from Philippine FDA records, 31 from Unilab
+and 8 from Strepsils Philippines. It is a selection of published labels, not a live
+registration or availability check. Ingredient guides are separate from label records.
+
+Keep one record per brand, dosage form and complete set of ingredient names, strengths
+and units. Keep liquid denominators and salt names as printed. A brand alone never fills
+in missing text. Different spellings and salt forms may leave gaps in shared ingredients.
+The reference link requires a matching form and complete formulation.
+
+When adding a product, check the Philippine label or registration, include its HTTPS
+source, and keep prescription variants out of the demo. Run `uv run python ../data/build_db.py`
+and `uv run pytest` in `backend/`. The builder validates records and replaces SQLite only
+after a successful build. Restart the backend. Run `npm run test:catalog` in `frontend/`
+to exercise every formulation in the browser reader. The public site reads the JSON
+directly at build time, so rebuild and publish the public version separately.
 
 ## Attribution
 
 This product uses publicly available data from the U.S. National Library of Medicine (NLM),
 National Institutes of Health, Department of Health and Human Services; NLM is not responsible
 for the product and does not endorse or recommend this or any other product.
+
+## Windows photo review
+
+With PHOTO_READER=windows, install English OCR on the Windows backend computer.
+The reader can miss brands and ingredients. Expand “Compare with text read from photo”
+to check the text against the package. If no name was recognized, “Review photo and
+enter details” keeps the photo available for manual entry. The full transcript is temporary.
+Saved entries include the confirmed fields and any ingredient source lines.
+
+The Windows browser test generates a split-line example by default. For the real package
+test, set TEST_LABEL to a local copy of the
+[DailyMed TopCare label](https://dailymed.nlm.nih.gov/dailymed/image.cfm?setid=1a00c17f-9766-deaa-e063-6394a90a8d60&name=200ct.jpg)
+and run npm run test:e2e -- --grep "Windows OCR" from frontend.
