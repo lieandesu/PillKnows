@@ -6,6 +6,7 @@ import type { CabinetItem, Checks, Medicine } from './types'
 import { Notice, Source, Title } from './ui'
 
 interface Props {
+  editing?: boolean
   initial: Medicine
   source: NonNullable<CabinetItem['origin']>
   photoUrl?: string
@@ -16,7 +17,7 @@ interface Props {
 }
 const blank = { name: '', strength: '', unit: '', raw_text: null as string | null }
 const valid = (text: string) => /^\d+(\.\d+)?$/.test(text.trim()) && Number.isFinite(Number(text))
-export function ConfirmScreen({ initial, source, photoUrl, lines, onConfirm, onCancel, onRetake }: Props) {
+export function ConfirmScreen({ editing, initial, source, photoUrl, lines, onConfirm, onCancel, onRetake }: Props) {
   const [name, setName] = useState(initial.product_name ?? '')
   const [form, setForm] = useState(initial.dosage_form ?? '')
   const [rows, setRows] = useState(() =>
@@ -132,7 +133,7 @@ export function ConfirmScreen({ initial, source, photoUrl, lines, onConfirm, onC
             : 'All label fields match a listed formulation. Check the photo or package before confirming.'}</p>
         </div>
       </div>}
-      {source === 'photo' && <div className="alternatives">
+      {source === 'photo' && !editing && <div className="alternatives">
         <button type="button" className="secondary" onClick={onRetake}><Camera />Retake photo</button>
         {!manual && <button type="button" className="link" onClick={enterManually}><PencilLine />Enter manually</button>}
       </div>}
@@ -228,10 +229,10 @@ export function ConfirmScreen({ initial, source, photoUrl, lines, onConfirm, onC
       </div>
       {problem && <p role="alert">{problem}</p>}
       <button type="submit" className="primary" disabled={busy || empty}>
-        Confirm &amp; explain
+        {editing ? 'Confirm label changes' : 'Confirm & explain'}
       </button>
       <button type="button" className="link" onClick={onCancel}>
-        {source === 'photo' ? 'Try a different photo' : 'Cancel'}
+        {!editing && source === 'photo' ? 'Try a different photo' : 'Cancel'}
       </button>
     </form>
   )

@@ -86,7 +86,9 @@ export function Explanation({
   remove,
   edit,
   showCabinet,
+  manage,
 }: {
+  manage?: import('react').ReactNode
   m: CabinetItem
   photo?: string
   learn: Learn
@@ -126,6 +128,7 @@ export function Explanation({
           {m.dosage_form && <small>{m.dosage_form}</small>}
         </div>
       </div>
+      {manage}
       {!ref && <Notice title="Not an exact product match">
         {linked.length ? 'The guide below describes recognized ingredients only. The product and formulation are unconfirmed.'
           : 'These are the details you confirmed. This catalog has no matching formulation.'}
@@ -211,7 +214,7 @@ export function Explanation({
           {removing ? (
             <div className="panel stack">
               <h3>Remove {nameOf(m)} from this browser?</h3>
-              <p>This only removes the record. It doesn’t change how you take your medicine.</p>
+              <p>This removes the label, supply and schedule. Recorded history stays in Insights.</p>
               <button className="secondary" onClick={remove}>
                 Remove from cabinet
               </button>

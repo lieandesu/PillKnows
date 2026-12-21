@@ -7,6 +7,7 @@ import type { CabinetItem, ScanResult } from './types'
 import { MedicineRow, Notice, Title } from './ui'
 
 interface Props {
+  quick?: boolean
   onMap: () => void
   retake?: boolean
   recent: CabinetItem[]
@@ -16,7 +17,7 @@ interface Props {
   onExample: (name: string) => void
 }
 
-export function ScanScreen({ onMap, retake, recent, onOpen, onManual, onScanned, onExample }: Props) {
+export function ScanScreen({ quick, onMap, retake, recent, onOpen, onManual, onScanned, onExample }: Props) {
   const [reader, setReader] = useState('')
   useEffect(() => {
     if (publicDemo) return
@@ -205,6 +206,13 @@ export function ScanScreen({ onMap, retake, recent, onOpen, onManual, onScanned,
               )}
             </Notice>
           )}
+          {quick ? <div className="stack">
+            <div className="pair quick">
+            <button className="primary" aria-label="Scan with camera" onClick={camera}><Camera />Scan</button>
+            {upload}
+            </div>
+            {!publicDemo && privacy}
+          </div> : <>
           <section className="hero">
             <div className="intro">
               <Title>
@@ -262,6 +270,7 @@ export function ScanScreen({ onMap, retake, recent, onOpen, onManual, onScanned,
             </div>
             <button className="secondary mapLink" onClick={onMap}>Explore the example map</button>
           </section>
+          </>}
         </>
       ) : (
         <section className="stack scanner">

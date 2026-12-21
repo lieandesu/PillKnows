@@ -5,27 +5,35 @@ import { ExampleMap } from './Map'
 import { Package } from './Artwork'
 import { publicDemo } from './api'
 import { useEffect, useRef, useState } from 'react'
-import { ChartNoAxesColumn, ArrowLeft, BookOpen, CircleUserRound, House, PanelsTopLeft } from 'lucide-react'
-import { addToCabinet, loadCabinet, removeFromCabinet } from './cabinet'
+import './care.css'
+import { ChartNoAxesColumn, ArrowLeft, ScanLine, Users, House, PanelsTopLeft } from 'lucide-react'
+import { initialCare, loadCare, writeCare } from './cabinet'
+import { record, uid, type Care, type Entry, type Profile, type Slot, type Status } from './care'
+import { PlanEditor, StockEditor, ManageMedicine } from './Plan'
+import { Today } from './Today'
+import { Insights } from './Insights'
+import { Profiles, Preferences } from './Profiles'
+import { Reminders } from './Reminders'
 import { CabinetScreen } from './CabinetScreen'
 import { ConfirmScreen } from './ConfirmScreen'
 import { Explanation, Explore, IngredientPage } from './Learn'
 import { ScanScreen } from './ScanScreen'
 import { exampleLabel } from './knowledge'
-import { Notice, Title } from './ui'
+import { MedicineRow, Notice, Title } from './ui'
 import type { CabinetItem, Checks, Medicine } from './types'
 
-const nav = { Home: House, 'My Cabinet': PanelsTopLeft, Explore: BookOpen, Evidence: ChartNoAxesColumn, Profile: CircleUserRound }
+const nav = { Today: House, Cabinet: PanelsTopLeft, Scan: ScanLine, Insights: ChartNoAxesColumn, Profiles: Users }
 type Tab = keyof typeof nav
 type Origin = NonNullable<CabinetItem['origin']>
 type Page =
-  | { page: 'map' }
-  | { page: 'confirm'; label: Medicine; origin: Origin; lines?: string[] }
-  | { page: 'explain'; item: CabinetItem }
+  | { page: 'map' | 'explore' | 'settings' | 'evidence' | 'choose' }
+  | { page: 'plan' | 'stock'; item: Entry }
+  | { page: 'confirm'; label: Medicine; origin: Origin; lines?: string[]; editing?: Entry }
+  | { page: 'explain'; item: Entry }
   | { page: 'ingredient'; name: string }
 function read() {
   try {
-    return loadCabinet()
+    return loadCare()
   } catch {
     return null
   }
@@ -38,18 +46,63 @@ export default function App() {
     const timer=window.setTimeout(()=>setChange(undefined),2500)
     return ()=>clearTimeout(timer)
   },[change])
-  const [tab, setTab] = useState<Tab>('Home')
+  const [tab, setTab] = useState<Tab>('Today')
   const [pages, setPages] = useState<Page[]>([])
-  const [cabinet, setCabinet] = useState(read)
+  const [stored, setStored] = useState(read)
+  const data = stored ?? initialCare()
+  const profile = data.profiles.find(p => p.id === data.active)!
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const refresh = () => setNow(new Date())
+    const timer = setInterval(refresh, 10000)
+    window.addEventListener('focus', refresh)
+    return () => {
+      clearInterval(timer)
+      window.removeEventListener('focus', refresh)
+    }
+  }, [])
   const [recent, setRecent] = useState<CabinetItem[]>([])
   const [photo, setPhoto] = useState<string>()
   const [problem, setProblem] = useState('')
-  const [large, setLarge] = useState(false)
+  const large = data.large
   const [retake, setRetake] = useState(false)
   const [homeKey, setHomeKey] = useState(0)
   const main = useRef<HTMLElement>(null)
   const page = pages.at(-1)
-  const items = cabinet ?? []
+  const items = profile.items
+  function persist(next: Care) {
+    if (!stored) return false
+    try {
+      setStored(writeCare(next))
+      setProblem('')
+      return true
+    } catch (error) {
+      setProblem(error instanceof Error && error.message.startsWith('Another tab') ? error.message :
+        'Changes could not be saved. Check this browser’s storage access and available space.')
+      return false
+    }
+  }
+  function saveProfile(next: Profile) {
+    return persist({ ...data, profiles: data.profiles.map(p => p.id === next.id ? next : p) })
+  }
+  function switchProfile(next: Care) {
+    if (!persist(next)) return false
+    if (next.active !== profile.id) {
+      setRecent([])
+      setChange(undefined)
+      go('Today')
+    }
+    return true
+  }
+  function log(slot: Slot, status: Status | null) {
+    saveProfile(record(profile, slot, status, new Date()))
+  }
+  function push(next: Page) { setPages([...pages, next]) }
+  function replaceItem(item: Entry) {
+    if (!saveProfile({ ...profile, items: items.map(m => m.id === item.id ? item : m) })) return
+    setRecent(prev => prev.filter(m => m.id !== item.id))
+    setPages([{ page: 'explain', item }])
+  }
   useEffect(
     () => () => {
       if (photo) URL.revokeObjectURL(photo)
@@ -61,6 +114,7 @@ export default function App() {
     window.scrollTo(0, 0)
   }, [tab, pages, homeKey, problem])
   function go(dest: Tab) {
+    setNow(new Date())
     setRetake(false)
     setTab(dest)
     setPages([])
@@ -87,9 +141,10 @@ export default function App() {
   }
   function confirm(label: Medicine, checks: Checks | null) {
     if (page?.page !== 'confirm') return
-    const item: CabinetItem = {
+    const item: Entry = {
+      ...page.editing,
       ...label,
-      id: Date.now() + '-' + Math.random().toString(36).slice(2),
+      id: page.editing?.id ?? uid(),
       origin: page.origin,
       sample: false,
       flags: checks?.flags ?? [],
@@ -97,51 +152,81 @@ export default function App() {
       checked: !!checks,
       saved_at: new Date().toISOString(),
     }
+    if (page.editing) return replaceItem(item)
     if (page.origin === 'photo') setRecent((prev) => [item, ...prev.slice(0, 4)])
     setPages([{ page: 'explain', item }])
   }
-  function update(item: CabinetItem, remove = false) {
-    try {
-      if (remove) {
-        removeFromCabinet(item.id)
-        setRecent((prev) => prev.filter((i) => i.id !== item.id))
-      } else addToCabinet({ ...item, saved_at: new Date().toISOString() })
-      setCabinet(loadCabinet())
-      setChange({item,remove})
-      go('My Cabinet')
-    } catch {
-      setProblem('This browser could not update the cabinet. Check storage access and available space.')
-    }
+  function update(item: Entry, remove = false) {
+    const next = remove ? items.filter(i => i.id !== item.id)
+      : [{ ...item, saved_at: new Date().toISOString() }, ...items]
+    if (!saveProfile({ ...profile, items: next })) return
+    setRecent(prev => prev.filter(i => i.id !== item.id))
+    setChange({ item, remove })
+    go('Cabinet')
   }
   function showMap() {
     setPages([...pages, { page: 'map' }])
   }
+  function scanner(quick = false) {
+    return <ScanScreen
+      quick={quick}
+      onMap={showMap}
+      retake={retake}
+      key={homeKey}
+      onOpen={open}
+      recent={[...recent, ...items.filter(i => i.origin === 'photo')]}
+      onScanned={({ review_lines, ...label }, file) => start(label, 'photo', file, review_lines ?? undefined)}
+      onManual={() => start({ product_name: null, dosage_form: null, ingredients: [] }, 'manual')}
+      onExample={name => {
+        const label = exampleLabel(name === 'unclear' ? 'Biogesic' : name)
+        if (name === 'unclear') label.ingredients[0].strength_value = null
+        start(label, 'example')
+      }}
+    />
+  }
   function content() {
+    if (page?.page === 'explore') return <Explore items={items} open={open} learn={learn} />
+    if (page?.page === 'evidence') return <Evidence showMap={showMap} />
+    if (page?.page === 'plan' || page?.page === 'stock') {
+      const Editor = page.page === 'plan' ? PlanEditor : StockEditor
+      return <Editor item={page.item} profile={profile} cancel={back} save={replaceItem} />
+    }
+    if (page?.page === 'choose') return <div className="stack">
+      <Title>Choose a medicine</Title>
+      {items.map(item => <MedicineRow key={item.id} item={item} open={() => push({ page: 'plan', item })} />)}
+      <button className="secondary" onClick={() => go('Scan')}>Add a medicine</button>
+    </div>
     if (page?.page === 'map') return <ExampleMap learn={learn} open={open} />
     if (page?.page === 'confirm')
       return (
         <ConfirmScreen
+          editing={!!page.editing}
           source={page.origin}
           initial={page.label}
           lines={page.lines}
           photoUrl={photo}
-          onRetake={() => { go('Home'); setRetake(true) }}
+          onRetake={() => { go('Scan'); setRetake(true) }}
           onConfirm={confirm}
           onCancel={back}
         />
       )
     if (page?.page === 'ingredient') return <IngredientPage name={page.name} items={items} open={open} />
     if (page?.page === 'explain') {
-      const item = page.item
+      const saved = items.find(m => m.id === page.item.id)
+      const item = saved ?? page.item
       return (
         <Explanation
           m={item}
-          saved={items.some((m) => m.id === item.id)}
+          saved={!!saved}
+          manage={saved && <ManageMedicine item={item} profile={profile}
+            schedule={() => push({ page: 'plan', item })}
+            stock={() => push({ page: 'stock', item })}
+            edit={() => push({ page: 'confirm', label: item, origin: item.origin ?? 'manual', editing: item })} />}
           photo={pages.length === 1 ? photo : undefined}
           learn={learn}
           save={() => update(item)}
           remove={() => update(item, true)}
-          showCabinet={() => go('My Cabinet')}
+          showCabinet={() => go('Cabinet')}
           edit={() => {
             setRecent((prev) => prev.filter((i) => i.id !== item.id))
             setPages([{ page: 'confirm', label: item, origin: item.origin ?? 'manual' }])
@@ -149,45 +234,11 @@ export default function App() {
         />
       )
     }
-    switch (tab) {
-      case 'Home':
-        return (
-          <ScanScreen
-            onMap={showMap}
-            retake={retake}
-            key={homeKey}
-            onOpen={open}
-            recent={[
-              ...recent,
-              ...items.filter((i) => i.origin === 'photo' && !recent.some((r) => r.id === i.id)),
-            ]}
-            onScanned={({ review_lines, ...label }, file) => start(label, 'photo', file, review_lines ?? undefined)}
-            onManual={() => start({ product_name: null, dosage_form: null, ingredients: [] }, 'manual')}
-            onExample={name => {
-              const label = exampleLabel(name === 'unclear' ? 'Biogesic' : name)
-              if (name === 'unclear') label.ingredients[0].strength_value = null
-              start(label, 'example')
-            }}
-          />
-        )
-      case 'My Cabinet':
-        return <CabinetScreen showMap={showMap} items={items} add={() => go('Home')} open={open} learn={learn} />
-      case 'Explore':
-        return <Explore items={items} open={open} learn={learn} />
-      case 'Evidence':
-        return <Evidence showMap={showMap} />
-      case 'Profile':
-        return (
+    if (page?.page === 'settings') {
+      return (
           <div className="stack">
-            <Title>Profile</Title>
-            <div className="panel stack">
-              <h2>Reading preferences</h2>
-              <label className="between">
-                Larger text
-                <input type="checkbox" checked={large} onChange={(e) => setLarge(e.target.checked)} />
-              </label>
-              <small>Applies during this visit.</small>
-            </div>
+            <Title>Settings</Title>
+            <Preferences data={data} save={persist} />
             <section className="stack">
               <h2>Your privacy</h2>
               <p>
@@ -210,7 +261,7 @@ export default function App() {
                 matching.
               </p>
               </>}
-              <button className="secondary" onClick={() => go('My Cabinet')}>
+              <button className="secondary" onClick={() => go('Cabinet')}>
                 Manage my cabinet
               </button>
             </section>
@@ -227,6 +278,19 @@ export default function App() {
           </div>
         )
     }
+    switch (tab) {
+      case 'Today':
+        return <Today key={homeKey} profile={profile} now={now} open={open} log={log} quick={scanner(true)}
+          scan={() => go('Scan')} profiles={() => go('Profiles')} schedule={() => push({ page: 'choose' })} />
+      case 'Scan': return scanner()
+      case 'Cabinet':
+        return <CabinetScreen showMap={showMap} profile={profile} add={() => go('Scan')} open={open} learn={learn} />
+      case 'Insights':
+        return <Insights profile={profile} now={now} open={open} learn={learn} log={log}
+          explore={() => push({ page: 'explore' })} evidence={() => push({ page: 'evidence' })} map={showMap} />
+      case 'Profiles':
+        return <Profiles data={data} save={switchProfile} settings={() => push({ page: 'settings' })} />
+    }
   }
   return (
     <div className={'app' + (large ? ' large' : '')}>
@@ -238,9 +302,13 @@ export default function App() {
           <path fill="#efae3c" stroke="none" d="M96 220q1 14 12 15-11 1-12 15-2-14-12-15 11-1 12-15"/>
         </svg>)}
       </div>
-      {change && tab==='My Cabinet' && !page && <div role="status" className={'receipt '+(change.remove?'removed':'added')}>
+      {change && tab==='Cabinet' && !page && <div role="status" className={'receipt '+(change.remove?'removed':'added')}>
         <Package medicine={change.item}/>{change.remove?'Removed from cabinet':'Added to cabinet'}
       </div>}
+      <Reminders data={data} now={now} view={p => {
+        if (p.id === profile.id) go('Today')
+        else switchProfile({ ...data, active: p.id })
+      }} />
       <header>
         <div className="bar">
           {page && (
@@ -248,7 +316,7 @@ export default function App() {
               <ArrowLeft />
             </button>
           )}
-          <button className="brand" onClick={() => go('Home')}>
+          <button className="brand" onClick={() => go('Today')}>
             <img src="/favicon.svg" alt="" />
             PillKnows
           </button>
@@ -256,7 +324,7 @@ export default function App() {
             {(Object.keys(nav) as Tab[]).map((t) => {
               const Icon = nav[t]
               return (
-                <button key={t} aria-current={t === tab ? 'page' : undefined} onClick={() => go(t)}>
+                <button key={t} className={t === 'Scan' ? 'scanNav' : ''} aria-current={t === tab ? 'page' : undefined} onClick={() => go(t)}>
                   <Icon />
                   {t}
                 </button>
@@ -265,8 +333,11 @@ export default function App() {
           </nav>
         </div>
       </header>
-      <main key={page?.page ?? tab} className={!page && tab === 'Home' ? 'home' : ''} ref={main} tabIndex={-1}>
-        {(problem || cabinet === null) && (
+      <main key={page?.page ?? tab} className={!page && (tab === 'Scan' || tab === 'Today') ? 'home' : ''} ref={main} tabIndex={-1}>
+        {(page || tab !== 'Today') && tab !== 'Profiles' && <button className="activeCare" onClick={() => go('Profiles')}>
+          <Users size={19} />Care for {profile.name}
+        </button>}
+        {(problem || stored === null) && (
           <Notice title="Cabinet storage unavailable">
             {problem || 'This browser’s saved data is blocked or damaged. You can still explore labels.'}
           </Notice>

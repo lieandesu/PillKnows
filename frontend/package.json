@@ -10,6 +10,7 @@
     "lint": "oxlint",
     "test:e2e": "playwright test",
     "test:catalog": "node catalog.test.mjs",
+    "test:care": "node care.test.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b"
   },

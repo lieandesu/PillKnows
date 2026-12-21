@@ -1,20 +1,22 @@
 import { useState } from 'react'
 import { List, PanelsTopLeft, Plus } from 'lucide-react'
 import { Package } from './Artwork'
+import { remaining, dateText, type Profile } from './care'
 import { nameOf } from './knowledge'
 import { Connections } from './Map'
 import { MedicineRow, Title } from './ui'
 import type { CabinetItem } from './types'
 
 interface Props {
-  items: CabinetItem[]
+  profile: Profile
   open: (m: CabinetItem) => void
   learn: (name: string) => void
   add: () => void
   showMap: () => void
 }
 
-export function CabinetScreen({ items, open, learn, add, showMap }: Props) {
+export function CabinetScreen({ profile, open, learn, add, showMap }: Props) {
+  const items = profile.items
   const [closed,setClosed] = useState(false)
   const [list, setList] = useState(false)
   const slots = Math.max(3, Math.ceil((items.length + 1) / 3) * 3)
@@ -64,6 +66,8 @@ export function CabinetScreen({ items, open, learn, add, showMap }: Props) {
                   <button key={m.id} onClick={() => open(m)}>
                     <Package medicine={m} />
                     <b>{nameOf(m)}</b>
+                    {m.supply?.stock && <small>~{remaining(m, profile)} {m.supply.stock.unit} left</small>}
+                    {m.supply?.expiry && <small>Exp. {dateText(m.supply.expiry)}</small>}
                     {m.origin === 'example' || m.sample ? (
                       <small>Example</small>
                     ) : (
