@@ -1,0 +1,254 @@
+<div id="pk-preview" class="viz-dotted-background">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900;1000&display=swap');
+#pk-preview {display:grid;justify-items:center;padding:18px 0;container-type:inline-size}
+#pk-preview .pk {--pk:#175ee9;--deep:#103778;--edge:#164caa;--light:#e9f3ff;--line:#c7defd;--soft:#45638c;background:white;color:var(--deep);color-scheme:light;font:700 18px/1.28 Nunito,"Segoe UI",sans-serif;width:min(100%,424px);padding:24px 22px 19px;box-shadow:0 8px 30px #0d388519,0 0 0 1px #87a8d645;position:relative;overflow:hidden;border-radius:36px}
+#pk-preview .pk * ,#pk-preview .pk {box-sizing:border-box}
+#pk-preview button {background:transparent;border:0;font:inherit;color:inherit;margin:0;padding:0;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;gap:9px;transition:transform .18s,background .18s;touch-action:manipulation}
+#pk-preview button:active {transform:scale(.97)}
+#pk-preview .line {display:flex;align-items:center;justify-content:space-between;gap:6px}
+#pk-preview .logo {display:flex;align-items:center;gap:6px;font-size:26px;letter-spacing:-1.2px;font-weight:1000;color:var(--pk)}
+#pk-preview .demo {color:var(--soft);font-size:15px;font-weight:800}
+#pk-preview .heading {margin:24px 0 21px}
+#pk-preview h1,#pk-preview h2 {font:1000 34px/1.13 Nunito,"Segoe UI",sans-serif;letter-spacing:-1.3px;margin:0;color:var(--deep)}
+#pk-preview h1 span {position:relative}
+#pk-preview h1 svg {position:absolute;left:1%;bottom:-4px;width:100%}
+#pk-preview .switch {display:flex;background:var(--light);padding:3px;border-radius:20px;color:var(--soft)}
+#pk-preview .switch button {border-radius:17px}
+#pk-preview .switch [aria-pressed=true] {background:white;color:var(--pk);box-shadow:0 2px 6px #21458822}
+#pk-preview .case {background:#add1ff;border-radius:37px 32px 36px 32px / 30px 40px 33px 38px;border:2.5px solid var(--edge);box-shadow:inset 0 4px 0 #d4ebff,0 5px 0 #639df9,0 7px 0 var(--edge),0 13px 18px -7px #1c549f3d;padding:13px 12px 11px;position:relative}
+#pk-preview .inside {position:relative;background:linear-gradient(#d6eaff,#edf6ff 42%,#deedff);border-radius:23px 20px 15px 15px / 27px 23px 16px 14px;border:2px solid var(--edge);box-shadow:inset 0 6px 0 #bcdafa,inset 8px 0 #c9e2ff,inset -8px 0 #c9e2ff;overflow:hidden}
+#pk-preview .shelf {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;padding:12px 8px 5px;align-items:end}
+#pk-preview .board {height:13px;border-block:2px solid var(--edge);background:linear-gradient(white 45%,#c3dfff 45%);box-shadow:0 5px #467cc321;transform:rotate(-.45deg) scaleX(1.05);position:relative;z-index:1}
+#pk-preview .shelf:before,#pk-preview .shelf:after {content:"";width:4px;height:4px;background:#709fe5;box-shadow:0 22px #709fe5;position:absolute;left:2px;top:34% ;border-radius:50%}
+#pk-preview .shelf:after {right:2px;left:auto}
+#pk-preview .med {flex-direction:column;gap:1px;min-height:124px;font-size:18px;font-weight:800;letter-spacing:-.5px;position:relative;border-radius:18px;justify-content:end;padding-bottom:3px}
+#pk-preview .art {width:76px;height:94px;overflow:visible;transition:transform .32s cubic-bezier(.2,1.8,.45,1);display:block;flex-shrink:0;max-width:100%}
+#pk-preview .med .art {transform:rotate(var(--tilt))}
+#pk-preview .med:hover .art,#pk-preview .med:focus-visible .art {transform:translateY(-7px) rotate(-6deg)}
+#pk-preview .med:hover {background:#ffffff5c}
+#pk-preview .slot {height:79px;margin:0 0 8px;display:grid;place-items:center;width:62px;border:2.5px dashed #76a4e8;border-radius:21px 18px 22px 16px;transform:rotate(3deg);background:#ffffff55}
+#pk-preview .empty {color:var(--pk)}
+#pk-preview .drawer {border:2px solid var(--edge);width:100%;background:#f6fbff;min-height:59px;border-radius:13px 14px 21px 19px;box-shadow:inset 0 -4px #c8e1ff,0 2px #679fec;font-weight:900;margin-top:10px;padding:1px 15px 4px;gap:10px}
+#pk-preview .drawer:hover {background:white;transform:translateY(2px)}
+#pk-preview .bubble {display:grid;place-items:center;min-width:25px;height:25px;line-height:1;background:#dbeaff;border-radius:13px;color:#13489c;font-size:16px}
+#pk-preview .take {margin-left:auto;display:flex;color:var(--pk)}
+#pk-preview .cta {min-height:56px;background:var(--pk);width:100%;color:white;box-shadow:0 4px #123f9f;border-radius:24px 29px 25px 30px / 29px 25px 27px 24px;font-size:20px;font-weight:900}
+#pk-preview .cta:hover {filter:brightness(.94)}
+#pk-preview .mainadd {margin-top:26px}
+#pk-preview footer {margin-top:21px;text-align:center;font-size:15px;font-weight:600;color:var(--soft)}
+#pk-preview .dust {display:var(--shine,inline);position:absolute;pointer-events:none;top:14%;left:31%;color:#609ffe}
+#pk-preview .dust.two {top:58%;left:62%}
+#pk-preview .shade {position:absolute;inset:0;display:flex;align-items:end;background:#082a665c;z-index:4}
+#pk-preview .sheet {background:white;width:100%;padding:22px 23px 19px;border-radius:34px 34px 0 0;box-shadow:0 -5px 40px #09326b20;animation:pkSlide .24s ease-out}
+#pk-preview h2 {font-size:27px;letter-spacing:-.7px}
+#pk-preview .x {background:var(--light);border-radius:50%;color:var(--deep)}
+#pk-preview .sheet .cta {margin-top:17px}
+#pk-preview .minor {color:var(--pk);min-height:50px;font-weight:800;width:100%;border-radius:22px;background:var(--light);margin-top:12px}
+#pk-preview .remove {margin:9px auto 0;color:var(--soft)}
+#pk-preview .big {display:grid;place-items:center;position:relative;margin:10px 0 14px;padding:10px}
+#pk-preview .big:before {content:"";position:absolute;width:175px;height:124px;border-radius:42% 58% 60% 40% / 60% 47% 53% 40%;background:var(--light);transform:rotate(-6deg)}
+#pk-preview .big .art {position:relative;width:105px;height:129px;transform:rotate(6deg)}
+#pk-preview .detail {display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:4px}
+#pk-preview .detail span,#pk-preview .note {color:var(--soft);font-weight:600}
+#pk-preview .note {margin:10px 0 15px}
+#pk-preview .picker {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#pk-preview .picker button {font-size:17px;min-height:106px;background:#f3f8ff;border:2px solid transparent;position:relative}
+#pk-preview .picker .art {width:58px;height:73px}
+#pk-preview .picker [aria-pressed=true] {border-color:var(--pk);background:var(--light)}
+#pk-preview .tick {position:absolute;right:3px;top:3px;display:grid;place-items:center;background:var(--pk);color:white;border-radius:50%;width:22px;height:22px}
+#pk-preview .row {display:flex;width:100%;text-align:left;border-bottom:1px solid var(--line);height:66px;gap:14px;font-weight:800}
+#pk-preview .row:hover {background:var(--light)}
+#pk-preview .row .art {width:44px;height:54px}
+#pk-preview .alert {position:absolute;left:13px;right:13px;bottom:9px;color:white;background:var(--deep);border-radius:23px;display:flex;align-items:center;justify-content:space-between;gap:6px;z-index:5;padding:3px 15px;font-size:16px;min-height:49px;box-shadow:0 3px 10px #11419b16}
+#pk-preview .alert button {text-decoration:underline}
+#pk-preview .land .art {animation:pkLand .5s ease-out}
+#pk-preview .bagline {display:flex;align-items:center;gap:9px;color:var(--pk);font-weight:900}
+#pk-preview .full {text-align:center;margin:16px auto;color:var(--soft)}
+@keyframes pkSlide {from{transform:translateY(55px);opacity:.3}}
+@keyframes pkLand {0%{transform:translateY(-28px) rotate(-14deg);opacity:0}60%{transform:translateY(3px) rotate(5deg)}80%{transform:translateY(-4px)}}
+@container (max-width:370px) {
+#pk-preview .pk {padding:18px 11px}
+#pk-preview .sheet {padding:18px 12px}
+#pk-preview .case {padding:11px 8px}
+#pk-preview .med,#pk-preview .picker button {font-size:16px}
+#pk-preview .shelf {padding-inline:5px}
+#pk-preview h1 {font-size:29px}
+#pk-preview .logo {font-size:23px}
+#pk-preview .demo,#pk-preview footer {font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#pk-preview .pk * {transition:none;animation:none}}
+</style>
+<div class="pk" aria-label="PillKnows medicine cabinet">
+<div class="base">
+<div class="line">
+<div class="logo">
+<svg width="41" height="42" viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(42 19 23)"><rect x="9" y="5" width="20" height="36" rx="10" stroke="currentColor" stroke-width="3.5" fill="white"/><path d="M9 22H29V31a10 10 0 0 1-20 0Z" fill="currentColor"/><path d="M14 16q0-5 5-6" fill="none" stroke="#99caff" stroke-width="3" stroke-linecap="round"/></g><path d="M37 17Q38 24 44 25Q38 26 37 33Q36 26 30 25Q36 24 37 17" fill="currentColor"/><circle cx="9" cy="8" r="3" fill="#89baff"/></svg>PillKnows
+</div>
+<span class="demo">Sample cabinet</span>
+</div>
+<div class="heading line">
+<h1>My <span>cabinet<svg viewBox="0 0 125 10" aria-hidden="true"><path d="M3 7Q20 1 43 5T82 5T122 6" fill="none" stroke="#89bcff" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+<div class="switch" role="group" aria-label="Cabinet layout"></div></div>
+<div class="storage"></div>
+<div class="bottom"></div>
+<footer>PillKnows does not give medical advice.</footer>
+</div>
+<div class="popup"></div><div class="feedback" role="status"></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('pk-preview');
+const q=s=>root.querySelector(s);
+const icons={
+shelf:'<rect x="3" y="4" width="18" height="16" rx="4"/><path d="M4 13h16M8 13V8m4 5v-3m4 3V7M10 16.5h4"/>',
+list:'<path d="M9 6h12M9 12h12M9 18h12M3 6h.8M3 12h.8M3 18h.8"/>',
+plus:'<path d="M12 4v16M4 12h16"/>',
+close:'<path d="M6 6l12 12M6 18L18 6"/>',
+bag:'<rect x="2" y="7" width="20" height="14" rx="4"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M12 11v6m-3-3h6"/>',
+next:'<path d="M9 5l7 7-7 7"/>',
+check:'<path d="M4 12l5 5L20 6"/>',
+trash:'<path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>',
+star:'<path d="M12 1Q13 11 22 12Q13 13 12 23Q11 13 2 12Q11 11 12 1" fill="currentColor" stroke="none"/>'
+};
+const icon=(key,size=23)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" fill="none">${icons[key]}</svg>`;
+const labels=['Tablets','Drops','Capsules','Cream','Syrup','Carton'];
+const packs=['Bottle','Dropper','Blister pack','Tube','Bottle','Box'];
+const shapes=[
+`<rect x="21" y="25" width="38" height="10" fill="#aecaff"/>
+<path d="M20 31Q9 34 9 46L10 81Q10 91 22 92L59 91Q70 91 70 80V45Q70 35 59 31Z" fill="#fff"/>
+<path d="M58 34Q67 36 67 45V81Q67 88 57 88H26Q59 84 58 75Z" fill="#dceaff" stroke="none"/>
+<path d="M10 50Q36 45 69 50V75Q38 80 10 75Z" fill="var(--pk)"/>
+<path d="M33 55V69M26 62H40" stroke="white" stroke-width="6"/>
+<rect x="14" y="11" width="52" height="17" rx="5" fill="#9ec6ff"/>
+<path d="M20 16v7m7-7v7m7-7v7m7-7v7m7-7v7m7-7v7m6-7v7" stroke-width="2"/>
+<path d="M16 44q1-6 7-6" stroke="#b4d6ff" stroke-width="3"/>`,
+`<path d="M31 24V13C30 -2 49 -2 49 13V24" fill="#83b4ff"/>
+<rect x="28" y="32" width="24" height="15" fill="white"/>
+<path d="M30 40Q16 42 16 54V82Q16 92 27 92H54Q66 92 65 81L64 54Q63 43 51 40Z" fill="#8ac0ff"/>
+<path d="M53 43Q62 47 61 55V82Q61 89 48 88L52 73Z" stroke="none" fill="#5996ff"/>
+<path d="M16 55Q40 59 64 55L65 79Q41 83 16 79Z" fill="white"/>
+<path d="M39 60Q25 75 39 76Q53 75 39 60" fill="var(--pk)" stroke="none"/>
+<rect x="21" y="21" width="38" height="15" rx="4" fill="white"/>
+<path d="M28 25v6m6-6v6m6-6v6m6-6v6m6-6v6" stroke="#90bafa" stroke-width="2"/>`,
+`<g transform="rotate(9 40 50)"><rect x="12" y="8" width="56" height="83" rx="8" fill="#b3d5ff"/>
+<path d="M40 15V85M18 36H62M18 62H62" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 4"/>
+${[24,49,75].map(y=>[27,53].map(x=>`<g transform="translate(${x} ${y}) rotate(34)"><rect x="-7" y="-11" width="14" height="23" rx="7" fill="white" stroke-width="2"/><path d="M-6 0H6V5A6 6 0 0 1-6 5Z" stroke="none" fill="var(--pk)"/></g>`).join('')).join('')}</g>`,
+`<g transform="rotate(-7 40 52)"><rect x="27" y="75" width="26" height="17" rx="3" fill="var(--pk)"/>
+<path d="M12 11H68L59 69Q58 78 48 78H32Q21 78 21 69Z" fill="#fff"/>
+<path d="M53 14H66L57 66Q57 76 46 75Z" fill="#d9ebff" stroke="none"/>
+<path d="M16 39Q33 46 45 36Q52 31 65 31L62 55Q53 54 43 60Q31 66 19 60Z" fill="#7fb5ff"/>
+<rect x="10" y="6" width="60" height="10" rx="3" fill="#cae4ff"/>
+<path d="M28 25h21" stroke="var(--pk)" stroke-width="4"/></g>`,
+`<path d="M26 15V27Q26 32 17 36Q10 39 10 50V83Q10 92 21 92H59Q70 92 70 81V46Q70 39 60 34Q54 31 54 26V15Z" fill="var(--pk)"/>
+<rect x="20" y="4" width="40" height="16" rx="4" fill="#fff"/>
+<path d="M27 9v6m6-6v6m6-6v6m6-6v6m6-6v6" stroke="#87baff" stroke-width="2"/>
+<path d="M10 47Q40 52 70 47V78Q40 85 10 78Z" fill="#fff"/>
+<path d="M22 59h25m-25 9h15" stroke="var(--pk)" stroke-width="4"/>
+<path d="M19 43l8-6m8-10h8" stroke="#c5e3ff" stroke-width="4"/>`,
+`<path d="M9 21L27 10H72V80L55 91H9Z" fill="white"/><path d="M55 21L72 10V80L55 91Z" fill="#9cc6ff"/><path d="M9 21H55V91" fill="none"/><path d="M10 57Q21 49 33 60Q43 68 54 55V89H11Z" fill="var(--pk)" stroke="none"/><path d="M23 34h18m-18 9h10" stroke="var(--pk)" stroke-width="4"/>`
+];
+const draw=t=>`<svg class="art" viewBox="0 0 80 100" aria-hidden="true"><ellipse cx="40" cy="91" rx="34" ry="5" fill="#82abe9" opacity=".42"/><g stroke="var(--edge)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${shapes[t]}</g></svg>`;
+const button=(action,contents,cls='',attrs='')=>`<button type="button" class="cursor-interaction ${cls}" data-act="${action}" ${attrs}>${contents}</button>`;
+const more=()=>'<span class="take">'+icon('next',19)+'</span>';
+const base=q('.base'),popup=q('.popup'),feedback=q('.feedback');
+const defaults={slots:[0,1,2,3,4,null],bag:[],list:false};
+let state=defaults,chosen=5,slot=5,previous=null,timer,trigger='add';
+const valid=x=>x&&Array.isArray(x.slots)&&x.slots.length===6&&Array.isArray(x.bag)&&x.bag.length<=4&&[...x.slots,...x.bag].every(i=>Number.isInteger(i)&&i>=0&&i<6||i===null)&&!x.bag.includes(null)&&typeof x.list==='boolean';
+function restore(s){
+ const x=s?.privateContent?.pillknows;
+ if(valid(x)){state=x;popup.innerHTML='';base.inert=false;clear();render()}
+}
+function persist(){
+ window.openai?.setWidgetState?.({modelContent:{layout:state.list?'List':'Shelves'},privateContent:{pillknows:state}})?.catch(()=>{});
+}
+const row=(t,key)=>button(key,draw(t)+labels[t]+more(),'row');
+function render(landing=-1){
+ const {slots,bag,list}=state;
+ q('.switch').innerHTML=['shelf','list'].map((name,i)=>button(name,icon(name),'',`aria-label="${i?'List':'Shelf'} view" aria-pressed="${!!i===list}"`)).join('');
+ const shelf=start=>'<div class="shelf">'+slots.slice(start,start+3).map((t,j)=>{
+ const i=start+j;
+ return t===null?button('add:'+i,'<span class="slot">'+icon('plus',30)+'</span>Add','med empty',`aria-label="Add to ${start?'bottom':'top'} shelf, space ${j+1}"`):button('item:'+i,draw(t)+labels[t],'med '+(landing===i?'land':''),`style="--tilt:${[-3,3,0,0,2,-4][i]}deg"`);
+ }).join('')+'</div>';
+ const drawer=button('kit',icon('bag',25)+'Travel kit <span class="bubble">'+bag.length+'</span>'+more(),'drawer');
+ const star='<span class="dust">'+icon('star',18)+'</span><span class="dust two">'+icon('star',15)+'</span>';
+ q('.storage').innerHTML=list?(slots.map((t,i)=>t===null?'':row(t,'item:'+i)).join('')||'<p class="full">Your shelves are empty.</p>')+drawer:'<div class="case"><div class="inside">'+shelf(0)+'<div class="board"></div>'+shelf(3)+star+'</div>'+drawer+'</div>';
+ q('.bottom').innerHTML=slots.includes(null)?button('add',icon('plus',25)+'Add medicine','cta mainadd'):'<p class="full">Both shelves are full.</p>';
+}
+function focusAction(a){
+ const target=Array.from(base.querySelectorAll('button')).find(b=>b.dataset.act===a);
+ (target||q('.drawer')).focus({preventScroll:true});
+}
+function clear(){clearTimeout(timer);feedback.innerHTML=''}
+function close(){
+ popup.innerHTML='';base.inert=false;focusAction(trigger)
+}
+function sheet(title,content,focus='close'){
+ clear();base.inert=true;
+ popup.innerHTML='<div class="shade"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="pk-head"><div class="line"><h2 id="pk-head">'+title+'</h2>'+button('close',icon('close'),'x','aria-label="Close"')+'</div>'+content+'<footer>PillKnows does not give medical advice.</footer></section></div>';
+ popup.querySelector('[data-act="'+focus+'"]').focus({preventScroll:true});
+}
+function picker(){
+ sheet('Add medicine','<p class="note">Choose a sample for the '+(slot<3?'top':'bottom')+' shelf.</p><div class="picker">'+labels.map((name,t)=>button('pick:'+t,draw(t)+name+(t===chosen?'<span class="tick">'+icon('check',16)+'</span>':''),'med',`aria-pressed="${t===chosen}"`)).join('')+'</div>'+button('save',icon('plus')+'Add to cabinet','cta'),'pick:'+chosen)
+}
+function kit(){
+ sheet('Travel kit',(state.bag.length?state.bag.map((t,i)=>row(t,'packed:'+i)).join(''):'<p class="note">Your kit is empty. Pick a medicine from the cabinet to pack it here.</p>')+(state.bag.length<4&&state.slots.some(t=>t!==null)?button('choose','Choose from cabinet','minor'):''))
+}
+function detail(i,inBag,confirm=false){
+ const t=(inBag?state.bag:state.slots)[i],key=(inBag?'bag':'shelf')+':'+i;
+ const canMove=inBag?state.slots.includes(null):state.bag.length<4;
+ const info='<div class="detail"><span>Package</span>'+packs[t]+'</div><div class="detail"><span>Location</span>'+(inBag?'Travel kit':i<3?'Top shelf':'Bottom shelf')+'</div>';
+ const move=canMove?button('move:'+key,icon(inBag?'shelf':'bag')+(inBag?'Return to cabinet':'Move to travel kit'),'cta'):'<p class="note">'+(inBag?'Both shelves are full.':'Your travel kit is full.')+'</p>';
+ sheet(confirm?'Remove '+labels[t]+'?':labels[t],'<div class="big">'+draw(t)+'</div>'+(confirm?'<p class="note">This removes the sample from your list.</p>'+button('delete:'+key,'Remove from list','cta')+button((inBag?'packed:':'item:')+i,'Keep it','minor'):info+move+button('remove:'+key,icon('trash',19)+'Remove from list','remove')))
+}
+function change(slots,bag,message,landing=-1){
+ previous=state;state={...state,slots,bag};
+ render(landing);trigger=landing<0?'kit':'item:'+landing;close();persist();
+ feedback.innerHTML='<div class="alert">'+message+button('undo','Undo')+'</div>';timer=setTimeout(clear,4000);
+}
+root.addEventListener('click',event=>{
+ const b=event.target.closest('button[data-act]');
+ if(!b){if(event.target.classList.contains('shade'))close();return}
+ const [action,arg,idx]=b.dataset.act.split(':');
+ if(base.contains(b))trigger=b.dataset.act;
+ const slots=state.slots.slice(),bag=state.bag.slice(),inBag=arg==='bag',i=Number(idx);
+ switch(action){
+ case 'list':case 'shelf':clear();state={...state,list:action==='list'};render();focusAction(action);persist();break;
+ case 'add':slot=arg===undefined?slots.indexOf(null):Number(arg);chosen=labels.findIndex((_,t)=>!slots.includes(t)&&!bag.includes(t));if(chosen<0)chosen=0;picker();break;
+ case 'pick':chosen=Number(arg);popup.querySelectorAll('.picker button').forEach((el,t)=>{el.setAttribute('aria-pressed',String(t===chosen));el.querySelector('.tick')?.remove();if(t===chosen)el.insertAdjacentHTML('beforeend','<span class="tick">'+icon('check',16)+'</span>')});break;
+ case 'save':slots[slot]=chosen;change(slots,bag,labels[chosen]+' added to cabinet',slot);break;
+ case 'item':case 'packed':detail(Number(arg),action==='packed');break;
+ case 'kit':kit();break;
+ case 'choose':sheet('Pack a medicine',slots.map((t,j)=>t===null?'':row(t,'move:shelf:'+j)).join(''));break;
+ case 'remove':detail(i,inBag,true);break;
+ case 'move':case 'delete':{
+ const t=inBag?bag.splice(i,1)[0]:slots[i];if(!inBag)slots[i]=null;
+ if(action==='delete'){change(slots,bag,labels[t]+' removed');break}
+ if(inBag){const j=slots.indexOf(null);slots[j]=t;change(slots,bag,labels[t]+' returned to cabinet',j)}
+ else{bag.push(t);change(slots,bag,labels[t]+' packed in travel kit');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)q('.drawer').animate([{transform:'scale(1)'},{transform:'scale(1.035)'},{transform:'scale(1)'}],360)}
+ break}
+ case 'undo':if(previous){state=previous;previous=null;render();clear();focusAction('kit');persist()}break;
+ case 'close':close();break
+ }
+});
+root.addEventListener('keydown',e=>{
+ if(!popup.firstChild)return;
+ if(e.key==='Escape'){e.preventDefault();close()}
+ if(e.key==='Tab'){
+ const buttons=popup.querySelectorAll('button'),first=buttons[0],last=buttons[buttons.length-1];
+ if(e.shiftKey&&e.target===first){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&e.target===last){e.preventDefault();first.focus()}
+ }
+});
+render();restore(window.openai?.widgetState);
+window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
+const el=q('.pk'),style={blue:'#175ee9',sparkles:true};
+function restyle(){el.style.setProperty('--pk',style.blue);el.style.setProperty('--shine',style.sparkles?'inline':'none')}
+if(globalThis.Tweak){
+ const t=new Tweak({container:el,onChange:restyle});
+ t.addColorPicker(style,'blue',{label:'Cabinet blue',reference:'--pk'});
+ t.addToggle(style,'sparkles',{label:'Shelf sparkles'});
+}
+})();
+</script>
+</div>
