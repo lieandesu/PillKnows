@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { List, PanelsTopLeft, Plus } from 'lucide-react'
+import { DoorClosed, DoorOpen, List, PanelsTopLeft, Plus } from 'lucide-react'
 import { Package } from './Artwork'
 import { remaining, dateText, type Profile } from './care'
 import { nameOf } from './knowledge'
@@ -24,8 +24,8 @@ export function CabinetScreen({ profile, open, learn, add, showMap }: Props) {
     <div className="stack">
       <div className="between">
         <Title>My cabinet</Title>
-        <button className="icon solid" aria-label="Add a medicine" onClick={add}>
-          <Plus />
+        <button className="solid addLabel" onClick={add}>
+          <Plus />Add a medicine
         </button>
       </div>
       {items.length > 0 && (
@@ -55,7 +55,7 @@ export function CabinetScreen({ profile, open, learn, add, showMap }: Props) {
         items.map((m) => <MedicineRow key={m.id} item={m} open={open} />)
       ) : (
         <>
-        <button className="link" aria-expanded={!closed} onClick={()=>setClosed(!closed)}>{closed?'Open':'Close'} cabinet</button>
+        <button className="link doorToggle" aria-expanded={!closed} onClick={()=>setClosed(!closed)}>{closed?<DoorOpen/>:<DoorClosed/>}{closed?'Open':'Close'} cabinet</button>
         <div className={'cabinet'+(closed?' closed':'')} inert={closed}>
           {Array.from({ length: slots / 3 }, (_, r) => (
             <div className="shelf" key={r}>

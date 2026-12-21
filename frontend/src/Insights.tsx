@@ -65,6 +65,8 @@ export function Insights({ profile, now, log, open, learn, explore, evidence, ma
     </details>
     <h2>Label library</h2>
     <button className="secondary" onClick={explore}><BookOpen />Explore</button>
+    <p className="hint">Search Philippine medicine labels by brand or active ingredient.</p>
     <button className="secondary" onClick={evidence}><ChartNoAxesColumn />Evidence</button>
+    <p className="hint">See how label details compare with published Philippine medicine labels.</p>
   </div>
 }

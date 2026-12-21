@@ -3,6 +3,10 @@ import { Bell, Check, Pencil, Plus, Settings } from 'lucide-react'
 import { newProfile, type Care } from './care'
 import { Notice, Title } from './ui'
 
+// Two letters only when another profile starts with the same letter (Me / Mom).
+const initials = (name: string, all: { name: string }[]) =>
+  (all.filter(p => p.name[0]?.toUpperCase() === name[0]?.toUpperCase()).length > 1 ? name.slice(0, 2) : name[0]).toUpperCase()
+
 type Props = { data: Care; save: (next: Care) => boolean }
 
 export function Profiles({ data, save, settings }: Props & { settings: () => void }) {
@@ -25,9 +29,9 @@ export function Profiles({ data, save, settings }: Props & { settings: () => voi
   return <div className="stack">
     <div className="between"><Title>Care profiles</Title><button className="icon" aria-label="Settings" onClick={settings}><Settings /></button></div>
     <p>Choose whose care you’re managing. Each person has a separate cabinet, schedule and history on this browser.</p>
-    {data.profiles.map(p => <div key={p.id} className="between profileLine">
+    {data.profiles.map((p, i) => <div key={p.id} className="between profileLine">
       <button className="row" aria-pressed={p.id === data.active} onClick={() => save({ ...data, active: p.id })}>
-        <span className="thumb" aria-hidden="true">{p.name[0].toUpperCase()}</span>
+        <span className={'thumb tint' + i % 4} aria-hidden="true">{initials(p.name, data.profiles)}</span>
         <span>{p.name}<small>{p.items.length} {p.items.length === 1 ? 'medicine' : 'medicines'}</small></span>
         {p.id === data.active && <Check />}
       </button>

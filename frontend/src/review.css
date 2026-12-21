@@ -2,7 +2,7 @@
 .matchBanner,.fieldHint{display:flex;align-items:flex-start;gap:10px;background:#fff0cc;color:#694006;border:1px solid #e6b450;border-radius:16px;padding:14px}
 .matchBanner p,.fieldHint{color:#694006}
 .matchBanner.exact,.matchBanner.exact p{background:#e1f2e8;color:#10523b;border-color:#98cbb2}
-.fieldHint{font-size:.92em;margin-top:-8px;border-radius:12px;padding:10px 12px}
+.fieldHint{font-size:1em;margin-top:-8px;border-radius:12px;padding:10px 12px}
 .fieldHint b{display:block}
 input.uncertain{border:2px solid #b26c0e;background:#fffaf0}
 .marker{display:inline-grid;place-items:center;min-height:44px;min-width:44px;font-weight:800;font-size:.93em;color:#145b42;text-decoration:underline;text-underline-offset:3px;background:#e0f2e5;vertical-align:middle}
@@ -64,6 +64,6 @@ input.uncertain{border:2px solid #b26c0e;background:#fffaf0}
   .medicineNode{font-size:.94em}
 }
 @media(max-width:390px){
-  nav button{font-size:12px;letter-spacing:-.3px}
+  nav button{font-size:14px;letter-spacing:-.3px}
   .alternatives button{font-size:.88em}
 }

@@ -98,7 +98,7 @@ export function Today({ profile, now, open, log, scan, schedule, quick, profiles
       </div>
       <section className="stack scheduleList">
         <div className="between"><h2>Medication timeline</h2>
-          {!empty && <button className="icon solid" aria-label="Add schedule" onClick={schedule}><Plus /></button>}
+          {!empty && <button className="solid addLabel" onClick={schedule}><Plus />Add schedule</button>}
         </div>
         {!slots.length && <div className="panel stack firstPlan">
           <span className="thumb"><Clock3 /></span>

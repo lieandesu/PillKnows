@@ -59,8 +59,9 @@ nav .scanNav svg { display: block }
 .timeLabel { display: flex; align-items: center; gap: 10px; font: 850 1.05em var(--round); margin-bottom: 10px }
 .timeLabel svg { margin-left: -31px; background: var(--paper); color: var(--green); z-index: 1 }
 .timeLabel small { margin-left: auto; font-weight: 700 }
-.upcoming .timeLabel small { background: #ffebbb; border-radius: 16px; padding: 5px 11px; color: #704407 }
-.upcoming .panel { border-color: #dfb062 }
+/* Green marks the next dose; amber stays reserved for warnings. */
+.upcoming .timeLabel small { background: var(--mint); border-radius: 16px; padding: 5px 11px; color: var(--green) }
+.upcoming .panel { border-color: #8ab79d }
 .timeSlot .stack { gap: 10px }
 .slotMedicine { text-align: left; justify-content: flex-start; font-size: 1.16em }
 .slotMedicine .package { width: 37px; flex: none }
@@ -108,7 +109,7 @@ nav .scanNav svg { display: block }
 }
 @media (max-width: 759px) {
   nav .scanNav { transform: translateY(-10px); border-radius: 22px; margin-inline: 3px }
-  nav button,.large nav button { font-size: clamp(12px,3.65vw,16px); letter-spacing: -.25px }
+  nav button,.large nav button { font-size: clamp(14px,4vw,16px); letter-spacing: -.25px }
   .today { gap: 12px }
   .dayGrid { gap: 20px }
   .overview { display: contents }
@@ -119,7 +120,6 @@ nav .scanNav svg { display: block }
   .dayCard .counts b { font-size: 1.2em }
 }
 @media (max-width: 420px) {
-  .counts { font-size: .92em }
   .dayCard { padding: 15px; border-radius: 25px }
   .dayCaption h2 { font-size: 1.16em }
   .quick button { font-size: 1em; gap: 5px }
@@ -133,3 +133,13 @@ nav .scanNav svg { display: block }
   .calendarArt { animation: drift 6s ease-in-out infinite }
   .timeSlot,.result { animation: riseIn .3s ease-out }
 }
+
+.addLabel { border-radius: 22px; min-height: 48px; gap: 6px; flex: none; padding-inline: 14px 18px }
+.doorToggle { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding-inline: 0 }
+.hint { margin-top: -9px }
+.overview > section:not(.dayCard) { margin-top: 12px }
+.thumb.tint0 { background: #ffda94; color: #583812 }
+.thumb.tint1 { background: #cbe7db; color: #134a36 }
+.thumb.tint2 { background: #f6c9b8; color: #6b2a14 }
+.thumb.tint3 { background: #dcdff3; color: #2f3566 }
+.between:has(> .addLabel) { flex-wrap: wrap; gap: 10px }
