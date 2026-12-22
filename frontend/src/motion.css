@@ -51,7 +51,7 @@ main {position:relative}
 button,.graph,.arrow,.secondary svg,nav button svg {transition:translate .25s,scale .32s cubic-bezier(.22,1,.36,1),background-color .22s,opacity .2s,border-color .2s,box-shadow .22s,transform .2s}
 button:enabled:active {scale:.96;transition-duration:.08s}
 nav button[aria-current] svg {animation:settle .36s}
-.scan:hover,.row:hover {translate:0 -3px;box-shadow:0 7px 14px #214c361a}
+.scan:hover,.row:hover {translate:0 -2px;box-shadow:var(--lift)}
 .scan:hover svg,.slot {animation:pulseFrame 1s infinite}
 .secondary:hover {border-color:#358362}
 .secondary:hover svg {translate:0 -3px}

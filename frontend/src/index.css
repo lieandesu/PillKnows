@@ -2,15 +2,18 @@
 @import '@fontsource-variable/atkinson-hyperlegible-next';
 
 :root {
-  --ink: #183b31;
-  --green: #146148;
+  --ink: #14362b;
+  --green: #135c44;
   --mint: #dcefe2;
-  --paper: #fcfaf3;
-  --line: #dce4d9;
-  --soft: #50645c;
-  --white: #fffefa;
+  --paper: #faf7ef;
+  --line: #14362b17;
+  --soft: #4b5f57;
+  --white: #fffdf8;
   --gold: #f9cc77;
-  --shade: 0 4px 12px #16382208, 0 2px 3px #16382207;
+  /* Layered, warm-tinted depth: a contact edge, a near shadow and a soft ambient one. */
+  --shade: 0 1px 1px #14362b0a, 0 3px 8px -2px #14362b0d, 0 14px 30px -14px #14362b24;
+  --lift: 0 1px 2px #14362b0d, 0 8px 16px -6px #14362b1f, 0 24px 40px -18px #14362b33;
+  --press: inset 0 1px 0 #ffffff2e, 0 1px 2px #0a3a2a40, 0 8px 18px -8px #0e5a40a6;
   --round: 'Nunito Variable', sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -37,6 +40,19 @@ fieldset {
 }
 body {
   overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  caret-color: var(--green);
+}
+::selection {
+  background: #f9cc7799;
+  color: var(--ink);
+}
+time,
+.counts b,
+.timeLabel,
+.metric strong {
+  font-variant-numeric: tabular-nums;
 }
 .app {
   --scale: 1;
@@ -71,7 +87,7 @@ button {
   padding: 0;
   line-height: 1.22;
   font-family: var(--round);
-  font-weight: 800;
+  font-weight: 750;
   transition:
     background 0.2s,
     transform 0.2s,
@@ -109,21 +125,23 @@ summary,
 label,
 .eyebrow {
   font-family: var(--round);
-  font-weight: 850;
+  font-weight: 780;
   line-height: 1.18;
 }
 h1 {
   font-size: 1.93em;
-  letter-spacing: -0.042em;
-  font-weight: 900;
+  letter-spacing: -0.035em;
+  font-weight: 820;
+  text-wrap: balance;
 }
 h2 {
   font-size: 1.28em;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
 }
 h3 {
   font-size: 1.09em;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 p {
   color: var(--soft);
@@ -153,8 +171,8 @@ main {
 }
 .brand {
   font-size: 1.43em;
-  letter-spacing: -0.055em;
-  font-weight: 950;
+  letter-spacing: -0.045em;
+  font-weight: 880;
   color: var(--green);
   gap: 5px;
 }
@@ -167,9 +185,11 @@ nav {
   bottom: 0;
   left: 0;
   right: 0;
-  background: var(--white);
+  /* Frosted so the page stays legible as it scrolls beneath the bar. */
+  background: #fffdf8e0;
+  backdrop-filter: blur(18px) saturate(1.4);
   border-top: 1px solid var(--line);
-  box-shadow: 0 -4px 24px #23493708;
+  box-shadow: 0 -10px 30px -18px #14362b33;
   display: flex;
   justify-content: space-evenly;
   padding: 8px 3px calc(8px + env(safe-area-inset-bottom));
@@ -182,12 +202,12 @@ nav button {
   gap: 3px;
   color: var(--soft);
   border-radius: 19px;
-  font-weight: 750;
+  font-weight: 700;
 }
 nav button[aria-current] {
   background: var(--mint);
   color: #10523b;
-  font-weight: 900;
+  font-weight: 820;
 }
 nav button[aria-current] svg {
   stroke-width: 2.5;
@@ -224,7 +244,9 @@ footer {
 .icon {
   width: 44px;
   min-height: 44px;
-  background: #e8f0e6;
+  background: var(--white);
+  box-shadow: var(--shade);
+  border: 1px solid var(--line);
   color: var(--green);
   border-radius: 50%;
   flex-shrink: 0;
@@ -245,27 +267,26 @@ footer {
 }
 .primary,
 .solid {
-  background: var(--green);
+  background: linear-gradient(180deg, #1c7152, #125a42);
   color: #fff;
-  box-shadow:
-    0 4px #0c4533,
-    0 8px 14px #0d5e4418;
+  box-shadow: var(--press);
 }
 .primary:hover,
 .solid:hover {
-  background: #0c5039;
+  background: linear-gradient(180deg, #187052, #0d5039);
+  box-shadow: inset 0 1px 0 #ffffff2e, 0 2px 4px #0a3a2a40, 0 14px 26px -10px #0e5a40b3;
 }
 .primary:active {
-  transform: translateY(2px);
-  box-shadow: 0 2px #0c4533;
+  transform: translateY(1px);
 }
 .secondary {
-  border: 1.7px solid var(--green);
+  border: 1.5px solid #135c4452;
   background: var(--white);
+  box-shadow: var(--shade);
 }
 .secondary:hover,
 .ingredient:hover {
-  background: #d1ebd9;
+  background: #e6f3e9;
 }
 .link:hover,
 .link:focus {
@@ -281,8 +302,8 @@ footer {
 .intro h1 {
   font-size: clamp(35px, 10vw, 49px);
   line-height: 1.04;
-  letter-spacing: -0.045em;
-  font-weight: 950;
+  letter-spacing: -0.04em;
+  font-weight: 850;
 }
 .ink {
   position: relative;
@@ -324,7 +345,7 @@ footer {
 .scan {
   font-size: 1.18em;
   min-height: 61px;
-  font-weight: 900;
+  font-weight: 820;
 }
 .scan svg {
   width: 27px;
@@ -348,8 +369,9 @@ footer {
   width: 21px;
 }
 .alternatives .link {
-  border: 1.5px solid #c4d6c8;
-  background: #fbfff9;
+  border: 1px solid var(--line);
+  background: var(--white);
+  box-shadow: var(--shade);
 }
 .alternatives .link:hover {
   background: var(--mint);
@@ -375,7 +397,7 @@ footer {
   justify-content: start;
   background: var(--white);
   box-shadow: var(--shade);
-  border-radius: 20px;
+  border-radius: 22px;
   border: 1px solid var(--line);
   min-height: 78px;
 }
@@ -491,9 +513,9 @@ footer {
 .identity,
 .graph {
   background: var(--white);
-  padding: 20px;
+  padding: 22px;
   border: 1px solid var(--line);
-  border-radius: 25px;
+  border-radius: 26px;
   box-shadow: var(--shade);
   min-width: 0;
   min-inline-size: 0;
@@ -507,11 +529,17 @@ input {
   display: block;
   padding: 13px 14px;
   width: 100%;
-  border: 1.5px solid #94ac9e;
+  border: 1.5px solid #8fa89a;
   background: white;
   border-radius: 15px;
   font-weight: 500;
   line-height: 1.35;
+  box-shadow: inset 0 1px 2px #14362b0f;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px #135c441f;
 }
 label input {
   margin-top: 7px;
@@ -836,11 +864,14 @@ details p {
     position: static;
     margin-left: auto;
     align-items: center;
-    gap: 6px;
-    box-shadow: none;
-    border: none;
-    padding: 0;
-    background: none;
+    gap: 2px;
+    /* One quiet pill holds the destinations together. */
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    box-shadow: var(--shade);
+    padding: 5px;
+    backdrop-filter: none;
   }
   nav button {
     flex-direction: row;

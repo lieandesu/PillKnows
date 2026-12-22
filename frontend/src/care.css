@@ -1,10 +1,10 @@
 nav .scanNav, nav .scanNav[aria-current] {
-  background: var(--green);
+  background: linear-gradient(180deg, #1c7152, #125a42);
   color: white;
-  box-shadow: 0 3px 0 #0b432e;
+  box-shadow: var(--press);
 }
-nav .scanNav:hover { background: #0e5038 }
-nav .scanNav[aria-current] { outline: 2px solid #e6ae4e; outline-offset: 2px }
+nav .scanNav:hover { background: linear-gradient(180deg, #187052, #0d5039) }
+nav .scanNav[aria-current] { box-shadow: var(--press), 0 0 0 3px var(--white), 0 0 0 5px #e6ae4e }
 nav .scanNav svg { display: block }
 .activeCare,.person {
   background: #e0efe5;
@@ -29,21 +29,22 @@ nav .scanNav svg { display: block }
 .dayBar button:nth-child(2) { font-size: 1.1em }
 .dayGrid { display: grid; gap: 30px; grid-template-columns: minmax(0,1fr) }
 .dayCard {
-  background: radial-gradient(ellipse at 80% 2%, #ecf6e1,transparent 55%),#d7ecdb;
+  background: radial-gradient(ellipse at 85% 0%, #f4faea, transparent 60%), linear-gradient(165deg, #e2f2e5, #cfe7d7);
   border-radius: 32px;
-  border: 1px solid #b5d7c3;
+  border: 1px solid #135c4421;
+  box-shadow: inset 0 1px 0 #ffffffb3, var(--shade);
   padding: clamp(16px,3vw,28px);
   display: grid;
   grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
   align-items: center;
   gap: 14px 0;
 }
-.dayCaption h2 { font-size: clamp(1.28em, 3vw, 1.85em); font-weight: 900; color: #154632; line-height: 1.13 }
+.dayCaption h2 { font-size: clamp(1.28em, 3vw, 1.85em); font-weight: 820; color: #154632; line-height: 1.13 }
 .dayCaption p { color: #20513e; margin-top: 10px }
 .calendarArt { width: 100%; overflow: visible; font-family: var(--round) }
 .counts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-column: 1/-1; text-align: center }
-.dayCard .counts { background: #fffefad9; border-radius: 20px; padding: 14px 0 }
-.counts span + span { border-left: 1px solid #cee0d4 }
+.dayCard .counts { background: #fffdf8e6; border-radius: 20px; padding: 14px 0; box-shadow: 0 1px 1px #14362b0a, 0 6px 14px -8px #14362b26 }
+.counts span + span { border-left: 1px solid var(--line) }
 .counts b { color: var(--green); display: block; font-size: 1.55em }
 .counts span:last-child b { color: #8e4f17 }
 .home .pair.quick { margin: 0; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 10px }
@@ -53,7 +54,7 @@ nav .scanNav svg { display: block }
 .firstPlan .thumb { border-radius: 50%; background: #ffebbb; color: #875113 }
 .timeSlot { margin-left: 10px; position: relative; padding-left: 23px }
 .timeSlot:before {
-  content: ''; position: absolute; width: 3px; left: 0; background: #c6dbc9; top: 18px; bottom: -30px;
+  content: ''; position: absolute; width: 2px; left: 0; background: linear-gradient(#135c4440, #135c441a); top: 18px; bottom: -30px;
 }
 .timeSlot:last-of-type:before { bottom: 0; border-radius: 10px }
 .timeLabel { display: flex; align-items: center; gap: 10px; font: 850 1.05em var(--round); margin-bottom: 10px }
@@ -61,24 +62,25 @@ nav .scanNav svg { display: block }
 .timeLabel small { margin-left: auto; font-weight: 700 }
 /* Green marks the next dose; amber stays reserved for warnings. */
 .upcoming .timeLabel small { background: var(--mint); border-radius: 16px; padding: 5px 11px; color: var(--green) }
-.upcoming .panel { border-color: #8ab79d }
+.upcoming .panel { border-color: #135c4459; box-shadow: 0 0 0 4px #dcefe280, var(--lift) }
 .timeSlot .stack { gap: 10px }
 .slotMedicine { text-align: left; justify-content: flex-start; font-size: 1.16em }
 .slotMedicine .package { width: 37px; flex: none }
 .slotMedicine .lucide { margin-left: auto }
 .logActions { display: flex; gap: 8px; flex-wrap: wrap }
 .logActions button,.dayChoices button {
-  border: 1px solid #afcdbb; color: var(--green); border-radius: 15px; padding: 9px;
+  border: 1px solid #135c4438; background: var(--white); color: var(--green); border-radius: 15px; padding: 9px;
 }
+.logActions button:hover,.dayChoices button:hover { background: #eef6ef }
 .logActions button { flex: 1 1 auto }
 .logActions button:first-child,.dayChoices button[aria-pressed=true] {
-  background: var(--green); color: white; border-color: var(--green);
+  background: linear-gradient(180deg, #1c7152, #125a42); color: white; border-color: transparent; box-shadow: var(--press);
 }
 .result { display: inline-flex; align-items: center; gap: 6px; color: #80460e }
 .result.Taken { color: var(--green) }
-.supplyAlert { background: #fff0d2; color: #73400e; border: 1px solid #f0c17e }
+.supplyAlert { background: linear-gradient(165deg, #fff5df, #ffecc7); color: #73400e; border: 1px solid #e3a94f66; box-shadow: inset 0 1px 0 #ffffffb3, 0 10px 24px -14px #8a5a1259 }
 .supplyAlert small { color: inherit; font-size: 1em }
-.profileLine .row[aria-pressed=true] { background: #e3f1e3; border-color: #8ab79d }
+.profileLine .row[aria-pressed=true] { background: #eaf5ec; border-color: #135c4459; box-shadow: 0 0 0 4px #dcefe280, var(--shade) }
 .profileLine .row { flex: 1; min-width: 0 }
 .profileLine .thumb { height: 44px; width: 44px }
 .careForm textarea,.careForm select {
@@ -134,6 +136,7 @@ nav .scanNav svg { display: block }
   .timeSlot,.result { animation: riseIn .3s ease-out }
 }
 
+.thumb { box-shadow: inset 0 1px 0 #ffffffa6, inset 0 -1px 0 #14362b0f }
 .addLabel { border-radius: 22px; min-height: 48px; gap: 6px; flex: none; padding-inline: 14px 18px }
 .doorToggle { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding-inline: 0 }
 .hint { margin-top: -9px }
