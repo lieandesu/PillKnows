@@ -2,10 +2,12 @@ import { Camera, CheckCircle2, PencilLine, Plus, Trash2, TriangleAlert } from 'l
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { checkMedicine } from './api'
 import { compare, labelSource } from './catalog'
+import { pendingLines, pendingMessage } from './comparison'
 import type { CabinetItem, Checks, Medicine } from './types'
 import { Notice, Source, Title } from './ui'
 
 interface Props {
+  line?: number
   editing?: boolean
   initial: Medicine
   source: NonNullable<CabinetItem['origin']>
@@ -17,7 +19,7 @@ interface Props {
 }
 const blank = { name: '', strength: '', unit: '', raw_text: null as string | null }
 const valid = (text: string) => /^\d+(\.\d+)?$/.test(text.trim()) && Number.isFinite(Number(text))
-export function ConfirmScreen({ editing, initial, source, photoUrl, lines, onConfirm, onCancel, onRetake }: Props) {
+export function ConfirmScreen({ editing, initial, source, photoUrl, lines, line, onConfirm, onCancel, onRetake }: Props) {
   const [name, setName] = useState(initial.product_name ?? '')
   const [form, setForm] = useState(initial.dosage_form ?? '')
   const [rows, setRows] = useState(() =>
@@ -51,6 +53,17 @@ export function ConfirmScreen({ editing, initial, source, photoUrl, lines, onCon
   const review = checks ?? compare(label)
   const showReview = !empty || source === 'photo' || !!name || !!form || rows.some(r => r.strength || r.unit)
   const issues = showReview ? review.flags : []
+  const pending = pendingLines(issues)
+  useEffect(() => {
+    if (line === undefined) return
+    const frame = requestAnimationFrame(() => {
+      const row = document.getElementById('ingredient-' + line)
+      const input = row?.querySelector<HTMLInputElement>('input.uncertain') ?? row?.querySelector('input')
+      input?.focus({ preventScroll: true })
+      input?.scrollIntoView({ block: 'center' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [line])
   const busy = !empty && checks === undefined
   useEffect(() => {
     if (empty) return
@@ -133,6 +146,9 @@ export function ConfirmScreen({ editing, initial, source, photoUrl, lines, onCon
             : 'All label fields match a listed formulation. Check the photo or package before confirming.'}</p>
         </div>
       </div>}
+      {pending.size > 0 && <Notice title={pendingMessage(pending.size)}>
+        Check the highlighted fields against the label. Leave anything unreadable blank.
+      </Notice>}
       {source === 'photo' && !editing && <div className="alternatives">
         <button type="button" className="secondary" onClick={onRetake}><Camera />Retake photo</button>
         {!manual && <button type="button" className="link" onClick={enterManually}><PencilLine />Enter manually</button>}
@@ -164,7 +180,7 @@ export function ConfirmScreen({ editing, initial, source, photoUrl, lines, onCon
       </label>
       {notes('dosage_form')}
       {rows.map((r, i) => (
-        <fieldset key={i} className="panel stack">
+        <fieldset key={i} id={'ingredient-' + i} className="panel stack">
           <div className="between">
             <h2>Ingredient {i + 1}</h2>
             {rows.length > 1 && (

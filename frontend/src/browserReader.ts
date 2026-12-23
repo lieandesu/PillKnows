@@ -28,12 +28,14 @@ function amountLine(text: string) {
 export function parse(lines: string[]): ScanResult {
   const label: ScanResult = { product_name: null, dosage_form: null, ingredients: [], review_lines: lines }
   const rows = lines.flatMap(line => {
+    const active = /^active ingredients?\s*:/i.test(line)
     const text = line.replace(/^active ingredients?\s*:\s*/i, '').trim()
     const parts = text.split(/\s*[+;]\s*/)
-    // Preserve brand names such as Neozep Z+ Forte.
-    return parts.every(p => names.has(clean(p.split(/\d/)[0]))) ? parts : [text]
+    // Keep unreadable parts of an ingredient list, without splitting brands like Neozep Z+ Forte.
+    const list = parts.length > 1 && (active || parts.some(p => names.has(clean(p.split(/\d/)[0]))))
+    return (list ? parts : [text]).map(part => ({ line: part, expected: list || (active && !!text) }))
   })
-  for (const [index, line] of rows.entries()) {
+  for (const [index, { line, expected }] of rows.entries()) {
     const brand = line.replace(/[®™]/g, '').trim()
     if (products.some(p => clean(p.name) === clean(brand))) label.product_name = brand
     if (forms.has(printedForm(line))) label.dosage_form ??= line
@@ -41,13 +43,17 @@ export function parse(lines: string[]): ScanResult {
     const entry = [...names].sort((a,b) => b.length - a.length)
       .find(n => normalized.toLowerCase() === n || normalized.toLowerCase().startsWith(n + ' ') ||
         normalized.toLowerCase().startsWith(n + ':'))
-    if (!entry) continue
+    if (!entry) {
+      if (expected) label.ingredients.push({ name: null, strength_value: null, unit: null, raw_text: line || null })
+      continue
+    }
     const printed = normalized.slice(0,entry.length)
     const suffix = normalized.slice(entry.length).replace(/^[\s:…]+/, '')
-    const following = rows[index + 1] ?? ''
+    const following = rows[index + 1]?.line ?? ''
     const formOnly = forms.has(printedForm(suffix))
     if (formOnly) label.dosage_form ??= suffix
-    const separate = (!suffix || formOnly) && !names.has(clean(rows[index - 1])) && !amountLine(rows[index + 2] ?? '')
+    const separate = (!suffix || formOnly) && !rows[index + 1]?.expected &&
+      !names.has(clean(rows[index - 1]?.line)) && !amountLine(rows[index + 2]?.line ?? '')
     const result = amountLine(separate ? following : suffix)
     const match = result?.match
     if (result?.form) label.dosage_form ??= result.form

@@ -2,6 +2,8 @@ import './motion.css'
 import './review.css'
 import { Evidence } from './Evidence'
 import { ExampleMap } from './Map'
+import { samplePair } from './comparison'
+import { Comparison, type LabelPair } from './CompareScreen'
 import { Package } from './Artwork'
 import { publicDemo } from './api'
 import { useEffect, useRef, useState } from 'react'
@@ -28,7 +30,8 @@ type Origin = NonNullable<CabinetItem['origin']>
 type Page =
   | { page: 'map' | 'explore' | 'settings' | 'evidence' | 'choose' }
   | { page: 'plan' | 'stock'; item: Entry }
-  | { page: 'confirm'; label: Medicine; origin: Origin; lines?: string[]; editing?: Entry }
+  | { page: 'compare'; samples: boolean; pair?: LabelPair }
+  | { page: 'confirm'; label: Medicine; origin: Origin; lines?: string[]; editing?: Entry; line?: number }
   | { page: 'explain'; item: Entry }
   | { page: 'ingredient'; name: string }
 function read() {
@@ -70,6 +73,8 @@ export default function App() {
   const main = useRef<HTMLElement>(null)
   const page = pages.at(-1)
   const items = profile.items
+  const labels = [...recent, ...items].filter(item => !item.sample)
+  const compareLabels = labels.length >= 2 ? () => push({ page: 'compare', samples: false }) : undefined
   function persist(next: Care) {
     if (!stored) return false
     try {
@@ -152,6 +157,14 @@ export default function App() {
       checked: !!checks,
       saved_at: new Date().toISOString(),
     }
+    if (page.editing && pages.at(-2)?.page === 'compare') {
+      if (items.some(m => m.id === item.id)) {
+        if (!saveProfile({ ...profile, items: items.map(m => m.id === item.id ? item : m) })) return
+      } else {
+        setRecent(prev => prev.map(m => m.id === item.id ? item : m))
+      }
+      return back()
+    }
     if (page.editing) return replaceItem(item)
     if (page.origin === 'photo') setRecent((prev) => [item, ...prev.slice(0, 4)])
     setPages([{ page: 'explain', item }])
@@ -171,6 +184,8 @@ export default function App() {
     return <ScanScreen
       quick={quick}
       onMap={showMap}
+      onSamples={() => push({ page: 'compare', samples: true })}
+      onCompare={compareLabels}
       retake={retake}
       key={homeKey}
       onOpen={open}
@@ -185,6 +200,14 @@ export default function App() {
     />
   }
   function content() {
+    if (page?.page === 'compare') return <Comparison
+      choices={page.samples ? samplePair : labels}
+      samples={page.samples}
+      recent={recent}
+      pair={page.pair}
+      select={pair => setPages([...pages.slice(0, -1), { ...page, pair }])}
+      edit={(item, line) => push({ page: 'confirm', label: item, origin: item.origin ?? 'manual', editing: item, line })}
+    />
     if (page?.page === 'explore') return <Explore items={items} open={open} learn={learn} />
     if (page?.page === 'evidence') return <Evidence showMap={showMap} />
     if (page?.page === 'plan' || page?.page === 'stock') {
@@ -201,6 +224,7 @@ export default function App() {
       return (
         <ConfirmScreen
           editing={!!page.editing}
+          line={page.line}
           source={page.origin}
           initial={page.label}
           lines={page.lines}
@@ -284,7 +308,7 @@ export default function App() {
           scan={() => go('Scan')} profiles={() => go('Profiles')} schedule={() => push({ page: 'choose' })} />
       case 'Scan': return scanner()
       case 'Cabinet':
-        return <CabinetScreen showMap={showMap} profile={profile} add={() => go('Scan')} open={open} learn={learn} />
+        return <CabinetScreen compare={compareLabels} showMap={showMap} profile={profile} add={() => go('Scan')} open={open} learn={learn} />
       case 'Insights':
         return <Insights profile={profile} now={now} open={open} learn={learn} log={log}
           explore={() => push({ page: 'explore' })} evidence={() => push({ page: 'evidence' })} map={showMap} />

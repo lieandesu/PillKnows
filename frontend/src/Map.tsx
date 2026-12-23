@@ -1,27 +1,18 @@
 import { useState } from 'react'
 import { Network, ArrowLeft, ArrowRight } from 'lucide-react'
 import { Package } from './Artwork'
-import { compare } from './catalog'
-import { clean, exampleLabel, examples, ingredientGroups, nameOf } from './knowledge'
+import { exampleItems } from './comparison'
+import { clean, ingredientGroups, nameOf } from './knowledge'
 import type { CabinetItem } from './types'
 import { Title } from './ui'
 
 type Actions = { learn: (name: string) => void; open: (item: CabinetItem) => void }
 
-const sample: CabinetItem[] = examples.map(({ name }) => {
-  const label = exampleLabel(name)
-  const checks = compare(label)
-  return {
-    ...label, id: 'example-' + name, origin: 'example', sample: false,
-    flags: checks.flags, resolutions: checks.ingredients, checked: true, saved_at: '',
-  }
-})
-
 export function ExampleMap(props: Actions) {
   return <div className="stack">
     <Title>Example cabinet</Title>
     <p>Four example labels, including two cold remedies. Nothing here is added to your cabinet until you choose to save a label.</p>
-    <Connections {...props} items={sample} />
+    <Connections {...props} items={exampleItems} />
     <p className="fine">A link means the labels name the same ingredient. It does not assess whether medicines can be taken together.</p>
   </div>
 }

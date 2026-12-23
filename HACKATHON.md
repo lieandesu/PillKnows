@@ -5,7 +5,14 @@
 Share **https://pillknows.brainycinch2.chatgpt.site/** before, during and after the event.
 Project the [QR screen](https://pillknows.brainycinch2.chatgpt.site/join/) or print
 [the QR code](docs/pillknows-qr.svg). This hosted version needs no sign-in, shared Wi-Fi,
-tunnel or running laptop. Use Biogesic and Tempra Forte to show the shared ingredient.
+tunnel or running laptop. On **Today**, choose **Try two sample labels**, then **Compare**
+to show the shared ingredient in Biogesic and Bioflu. The sample comparison leaves the
+cabinet unchanged.
+
+Follow the [three-minute demo script](docs/PillKnows-3-minute-demo.md) for the recording.
+The [December 23 evaluation](docs/FINAL-EVALUATION-2026-12-23.md) found incomplete
+reads and a timeout on public packaging. Keep the original package visible, correct
+missing fields and use **Enter manually** if the reader times out.
 
 Public visitors can scan English packaging on their device, enter a label manually or try the
 examples. The reader downloads on first use. Public checks use the built-in catalog only.

@@ -13,9 +13,10 @@ interface Props {
   learn: (name: string) => void
   add: () => void
   showMap: () => void
+  compare?: () => void
 }
 
-export function CabinetScreen({ profile, open, learn, add, showMap }: Props) {
+export function CabinetScreen({ profile, open, learn, add, showMap, compare }: Props) {
   const items = profile.items
   const [closed,setClosed] = useState(false)
   const [list, setList] = useState(false)
@@ -102,6 +103,7 @@ export function CabinetScreen({ profile, open, learn, add, showMap }: Props) {
         </>
       ) : (
         <>
+          {compare && <button className="secondary" onClick={compare}>Compare my labels</button>}
           <Connections items={items} open={open} learn={learn} />
           <p className="fine">
             Connections show matching ingredient names only. They don’t assess whether medicines can be

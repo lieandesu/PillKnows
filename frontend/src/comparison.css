@@ -1,0 +1,87 @@
+.compareActions {
+  display: grid;
+  gap: 4px;
+}
+.compareActions .secondary {
+  background: var(--mint);
+  border-color: #135c4426;
+}
+.compareActions .secondary:hover {
+  background: #cae7d6;
+}
+.labelPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.labelChoice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 15px 6px 10px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 23px;
+  box-shadow: var(--shade);
+}
+.labelChoice > * { max-width: 100% }
+.labelChoice .package { height: 76px; width: 65px }
+.labelChoice h2 { font-size: 1.14em }
+.labelChoice select {
+  font: inherit;
+  color: var(--ink);
+  width: 100%;
+  min-height: 44px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid #8fa89a;
+  background: white;
+}
+.labelChoice .source { margin-top: auto }
+.overlap {
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 22px;
+  background: var(--green);
+  color: white;
+}
+.overlap h2 { font-size: 1.45em; margin-top: 2px }
+.overlap :is(.source, p) { color: white; margin-top: 5px }
+.overlap > svg { margin-top: 3px }
+.evidenceLines { display: grid; gap: 9px }
+.labelLine {
+  padding: 11px 12px;
+  background: var(--paper);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  line-height: 1.35;
+}
+.labelLine > span { min-width: 0 }
+.labelLine small {
+  white-space: pre-wrap;
+  font-family: 'Atkinson Hyperlegible Next Variable', sans-serif;
+  font-weight: 450;
+  margin-top: 5px;
+}
+.labelLine.matched { background: var(--mint) }
+.labelLine.pending { background: #fff0d0 }
+button.labelLine:hover { box-shadow: inset 0 0 0 2px var(--green) }
+.lineMatch, .lineIssue {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--green);
+}
+.lineIssue { color: #694407 }
+@media (max-width: 400px) {
+  .labelChoice .package { height: 58px }
+  .comparison .evidenceLines { padding: 14px }
+}

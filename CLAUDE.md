@@ -1,6 +1,7 @@
-# PillTwin
+# PillKnows
 
-GenHacks 2026 solo entry, due Dec 26, 2026. The original brief is `docs/KICKOFF.md`.
+GenHacks 2026 solo entry, due Dec 26, 2026. The original PillTwin brief is `docs/KICKOFF.md`.
+See `MVP-V2.md` for current implementation status and release checks.
 `docs/TRD.md` is the source of truth but has not been supplied. If it appears, compare it
 with this file and report conflicts before coding.
 
@@ -23,12 +24,13 @@ with this file and report conflicts before coding.
 ## Layout
 - `frontend/src/App.tsx` holds screen state. One file per screen. `ui.tsx` has shared parts.
 - `frontend/src/types.ts` and `api.ts` define what the backend must return.
-- Flag rules belong in the backend. The frontend only displays them.
+- Local checks use the backend. The public demo uses browser rules in `frontend/src/catalog.ts`.
 - `backend/app/`: `main.py` (routes), `normalize.py` (clean, salts, alias, RxNorm, fuzzy),
   `flags.py` (the five reason codes), `gemini.py`, `rxnorm.py`, `seed.py` (read-only SQLite).
-- `data/seed.json` builds `data/seed.sqlite` via `data/build_db.py`. Placeholders only so far.
+- `data/seed.json` builds `data/seed.sqlite` via `data/build_db.py`. It contains 80 sourced formulations.
 
 ## Commands
 - `backend/`: `uv run uvicorn app.main:app --reload`, `uv run pytest`, `uv run ruff check . ../data`,
   `uv run python ../data/build_db.py`
-- `frontend/`: `npm run dev`, `npm run typecheck`, `npm run lint`, `npm run build`
+- `frontend/`: `npm run dev`, `npm run typecheck`, `npm run lint`, `npm run test:care`,
+  `npm run test:catalog`, `npm run build`, `npm run build:public`, `npm run test:e2e`

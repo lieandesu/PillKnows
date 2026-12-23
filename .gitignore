@@ -1,9 +1,13 @@
 node_modules/
 dist/
 dist-public/
-work/pillknows-site/
-work/pillknows-site.tar
-.claude/settings.local.json
+# Local exports, prototypes and deployment checkouts
+/work/
+
+# Local assistant tools
+/.agents/
+/.claude/
+/skills-lock.json
 .env
 .env.*
 !.env.example

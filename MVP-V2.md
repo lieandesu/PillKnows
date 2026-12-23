@@ -8,6 +8,7 @@ A check marks working features or completed implementation steps. Release checks
 
 - [x] Scan, upload, manual entry, label review and uncertainty flags
 - [x] Sourced ingredient explanations and shared ingredient recognition
+- [x] Compare sample labels, saved medicines and recent scans, then correct individual lines
 - [x] Animated cabinet and medicine details
 - [x] Implement local profile storage, user-entered recurrence and timeline logic
 - [x] Connect Today, Cabinet, Scan, Insights and Profiles in App.tsx
@@ -34,19 +35,26 @@ A check marks working features or completed implementation steps. Release checks
 
 - [x] Mobile and desktop layout checks at 320, 390 and 1280 pixels
 - [x] Tests, lint, local build and public build
+- [x] Check Windows and hosted browser OCR against the same public package image
+- [x] Test all four practice reminders, restart and tab storage with a simulated clock
 - [ ] Real-device testing with real packaging
+- [ ] Measure hosted OCR reliability on a wider range of packages and devices
 - [x] Publish v2 code to GitHub
 - [x] Publish v2 to the hosted site and check the public URL
 
-**Release checkpoint (Dec 21)** — GitHub main includes v2 at `33a1834`. SQLite opened
-read-only and passed its integrity check without a rebuild or permission change. All 79
-backend tests passed. The local and public browser suites each cover 13 applicable tests,
-with two skipped by mode. Today, Plan, Insights and Profiles fit the three widths above.
+## Release checkpoint · 23 December 2026
 
-**Published** — [PillKnows v2](https://pillknows.brainycinch2.chatgpt.site/) is live.
-The public homepage, v2 script and [QR page](https://pillknows.brainycinch2.chatgpt.site/join/)
-all returned HTTP 200 without sign-in.
+**Ready for a guided demo.** All 79 backend tests passed. The local and public browser
+suites each passed 16 applicable tests and skipped two specific to the other mode.
+SQLite passed its integrity check and all 80 formulations matched the JSON catalog.
+The [public demo](https://pillknows.brainycinch2.chatgpt.site/) and
+[QR page](https://pillknows.brainycinch2.chatgpt.site/join/) both loaded.
 
-**Resume here** — Test the public link on a phone with real packaging. Compare the
-extracted fields with the box, confirm, save, reload and check profile separation
-and reminders while the app is open.
+**Hosted photo reading remains inconsistent.** On the same package image, two of
+three hosted attempts read only the ingredient and one timed out. Correcting the
+missing fields, saving, reloading and switching profiles worked. See the
+[full evaluation](docs/FINAL-EVALUATION-2026-12-23.md) for the Windows comparison.
+
+**Next check** — Use a physical phone to scan the QR code and photograph real packages.
+Check every field, including all ingredients on a combination label. Confirm and save,
+reload, switch profiles and check a reminder with the app open.

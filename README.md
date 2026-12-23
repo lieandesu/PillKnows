@@ -7,7 +7,12 @@ save the medicine. PillKnows does not give medical advice.
 
 ## MVP v2 in this workspace
 
-See the [progress checklist](MVP-V2.md). The existing hosted demo may be an earlier build.
+See the [progress checklist](MVP-V2.md), [final evaluation](docs/FINAL-EVALUATION-2026-12-23.md)
+and [three-minute demo script](docs/PillKnows-3-minute-demo.md).
+
+The December 23 evaluation found inconsistent photo recognition on the hosted site.
+Use the sample labels for a guided demo. When scanning, check every line against the
+package and use manual entry if the reader times out. Physical-phone testing is still open.
 
 1. Open **Profiles** and choose or create a profile. All profiles share this browser.
    They are separate records, accessible to anyone with access to the browser.
@@ -81,7 +86,18 @@ picker or upload. Do not send personal information over an insecure connection.
 
 ## Try the demo
 
-Without a Gemini key, manual entry and the sourced example labels still work.
+On **Today** or **Scan**, choose **Try two sample labels**, then **Compare**.
+Biogesic and Bioflu show the shared ingredient and their published formulations.
+This comparison leaves the cabinet unchanged.
+
+With two saved labels or recent confirmed scans, choose **Compare my labels**.
+Tap a line under **Show me on the label** to correct it. Confirming updates the
+comparison and the saved entry, if any. Unsaved scans remain temporary.
+Check every active ingredient against the original packages. The reader can
+miss whole lines. Matching uses recognized names, including paracetamol and
+acetaminophen, and keeps the original scan text visible.
+
+The public demo and local Windows reader work without a Gemini key.
 Open Scan, choose Biogesic, confirm its details, and add it to My Cabinet. Repeat with Tempra Forte.
 Tap their shared ingredient. Both entries are marked as examples, separate from scans.
 
@@ -105,6 +121,14 @@ Photos are temporary. Unsaved recent scans are held in memory until refresh.
   install the test browser once with `npx playwright install chromium` or set `TEST_BROWSER`
   to an installed Chromium browser executable. Run `npm run test:e2e`. The camera test uses
   a simulated device and an error response, and sends no photos to Google.
+
+### Standalone reminder practice
+
+From `frontend/`, run `node build-reminder-demo.mjs` and open
+`work/PillKnows-Reminder-Test.html` from the project root. Keep the tab open.
+Practice reminders appear about 2, 4, 6 and 8 minutes after setup. The optional test
+chime is specific to this page. **Restart test** replaces only this tab's practice
+records. This generated page uses session storage and is excluded from Git.
 
 ## Philippine OTC catalog
 

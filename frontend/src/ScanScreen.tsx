@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
-import { Camera, ImagePlus, PencilLine, RefreshCcw, ScanLine, ShieldCheck, X } from 'lucide-react'
+import { Camera, ImagePlus, PencilLine, RefreshCcw, ScanLine, ShieldCheck, X, CopyCheck } from 'lucide-react'
 import { publicDemo, scanPhoto } from './api'
 import { HeroArt, Package } from './Artwork'
 import { examples } from './knowledge'
@@ -9,6 +9,8 @@ import { MedicineRow, Notice, Title } from './ui'
 interface Props {
   quick?: boolean
   onMap: () => void
+  onSamples: () => void
+  onCompare?: () => void
   retake?: boolean
   recent: CabinetItem[]
   onOpen: (item: CabinetItem) => void
@@ -17,7 +19,7 @@ interface Props {
   onExample: (name: string) => void
 }
 
-export function ScanScreen({ quick, onMap, retake, recent, onOpen, onManual, onScanned, onExample }: Props) {
+export function ScanScreen({ quick, onMap, onSamples, onCompare, retake, recent, onOpen, onScanned, onManual, onExample }: Props) {
   const [reader, setReader] = useState('')
   useEffect(() => {
     if (publicDemo) return
@@ -162,6 +164,12 @@ export function ScanScreen({ quick, onMap, retake, recent, onOpen, onManual, onS
       Enter manually
     </button>
   )
+  const comparison = (
+    <div className="compareActions">
+      <button className="secondary" onClick={onSamples}><CopyCheck />Try two sample labels</button>
+      {onCompare && <button className="link" onClick={onCompare}>Compare my labels</button>}
+    </div>
+  )
   const privacy = (
     <p className="fine privacy">
       <ShieldCheck size={18} />
@@ -211,6 +219,7 @@ export function ScanScreen({ quick, onMap, retake, recent, onOpen, onManual, onS
             <button className="primary" aria-label="Scan with camera" onClick={camera}><Camera />Scan</button>
             {upload}
             </div>
+            {comparison}
             {!publicDemo && privacy}
           </div> : <>
           <section className="hero">
@@ -234,6 +243,7 @@ export function ScanScreen({ quick, onMap, retake, recent, onOpen, onManual, onS
                 {upload}
                 {manual}
               </div>
+              {comparison}
               {privacy}
             </div>
           </section>
