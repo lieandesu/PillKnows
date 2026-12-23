@@ -22,9 +22,9 @@ package and use manual entry if the reader times out. Physical-phone testing is 
    choose the times, dates and recurrence, then review and confirm. One schedule per medicine
    supports multiple daily times. Changing it replaces the plan and keeps recorded history.
 4. Use **Today** to record taken, skipped or missed times. Past unrecorded times remain open.
-   Times follow the device clock. Reminders require the app to be running during the scheduled
-   minute. Optional browser alerts are under **Profiles → Settings**. There is no background
-   delivery guarantee or cross-device synchronization.
+   Times follow the device clock. On the website, keep the app running during the scheduled
+   minute. Optional browser alerts are under **Profiles → Settings**. For alarms after closing
+   the browser on a Windows PC, use the [Windows edition](#windows-alarms).
 5. Under **Inventory & expiration**, enter your own counts and low threshold.
    Estimated supply assumes the same quantity per Taken record. A recount starts a new balance.
    Expiration alerts appear within 30 days of the entered date.
@@ -35,6 +35,50 @@ package and use manual entry if the reader times out. Physical-phone testing is 
 The first successful save migrates the previous local cabinet to **Me** at the same site address.
 Profile names, schedules, usage history and supply records stay in local browser storage.
 Clearing site data removes them. A downloaded summary contains personal details.
+
+## Windows alarms
+
+Launch **PillKnows** from the Windows Start menu after installation. It opens
+[the Windows edition](http://127.0.0.1:18787/) in your default browser. This address has its
+own cabinet. Schedules saved on the hosted site or at another address do not transfer.
+Use the same browser profile each time.
+
+1. Save a label, open it in **Cabinet**, choose **Add schedule** and check **Remind me**.
+2. Review and confirm. Wait for the Windows alarm update to finish. If an error appears,
+   retry before closing the browser. The previous schedule might still be active.
+3. Close the browser. Leave the tray helper running, stay signed in and keep the PC awake.
+   Right-click the PillKnows tray icon and choose **Test alarm** to check your volume.
+4. **Dismiss** silences the alert without recording a status. **Open PillKnows** opens the
+   cabinet. Use **Manage schedule** to change or stop recurring alarms.
+
+The Windows helper checks local time every second. Simultaneous reminders share a popup.
+Sound repeats for up to a minute. A muted PC, sleep, shutdown or sign-out can prevent
+delivery. Missed alarms are not replayed. The tray menu can pause alarms by exiting.
+
+The helper listens only on this PC. It stores schedule dates, weekdays, times, a random
+browser identifier and revision number in `%LOCALAPPDATA%\PillKnows\alarms.json`.
+No medicine names, instructions, photos or profile names go to the alarm file.
+Clearing site data does not clear Windows alarms. Close the local tabs and choose
+**Reset alarms** from the tray to clear the file and change the paired browser.
+Reopening a cabinet with reminders enabled restores those alarms.
+
+### Install or update on Windows
+
+Use the .NET 10 SDK and Node 24. Exit the tray helper first. From the project root
+in PowerShell, run the following commands.
+
+```powershell
+npm.cmd ci --prefix frontend
+npm.cmd run build:public --prefix frontend
+dotnet build windows/PillKnows.csproj -c Release
+.\windows\Test.ps1
+.\windows\Install.ps1 -StartAtSignIn
+```
+
+The installer publishes to `%LOCALAPPDATA%\PillKnows\App`, creates a Start menu shortcut
+and starts the helper. Omit `-StartAtSignIn` to skip creating a Startup shortcut.
+To disable automatic startup, remove **PillKnows alarms** from `shell:startup`.
+The test uses a separate local port, temporary browser and silent popup.
 
 ## Public demo
 

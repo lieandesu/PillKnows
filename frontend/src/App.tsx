@@ -16,6 +16,7 @@ import { Today } from './Today'
 import { Insights } from './Insights'
 import { Profiles, Preferences } from './Profiles'
 import { Reminders } from './Reminders'
+import { syncWindows, windowsAlarms } from './windowsAlarms'
 import { CabinetScreen } from './CabinetScreen'
 import { ConfirmScreen } from './ConfirmScreen'
 import { Explanation, Explore, IngredientPage } from './Learn'
@@ -52,6 +53,31 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('Today')
   const [pages, setPages] = useState<Page[]>([])
   const [stored, setStored] = useState(read)
+  const [alarmIssue, setAlarmIssue] = useState('')
+  const [syncing, setSyncing] = useState(false)
+  const latest = useRef(0)
+  function sendAlarms(saved: Care) {
+    if (!windowsAlarms) return
+    const request = ++latest.current
+    setSyncing(true)
+    syncWindows(saved).catch(() =>
+      'Windows alarms could not update. Earlier alarms may still sound. Start PillKnows for Windows and retry.'
+    ).then(message => {
+      if (request !== latest.current) return
+      setAlarmIssue(message)
+      setSyncing(false)
+    })
+  }
+  useEffect(() => {
+    if (!windowsAlarms) return
+    const refresh = () => {
+      const current = read()
+      if (current) sendAlarms(current)
+    }
+    refresh()
+    window.addEventListener('focus', refresh)
+    return () => window.removeEventListener('focus', refresh)
+  }, [])
   const data = stored ?? initialCare()
   const profile = data.profiles.find(p => p.id === data.active)!
   const [now, setNow] = useState(() => new Date())
@@ -78,7 +104,9 @@ export default function App() {
   function persist(next: Care) {
     if (!stored) return false
     try {
-      setStored(writeCare(next))
+      const saved = writeCare(next)
+      setStored(saved)
+      sendAlarms(saved)
       setProblem('')
       return true
     } catch (error) {
@@ -366,6 +394,11 @@ export default function App() {
             {problem || 'This browser’s saved data is blocked or damaged. You can still explore labels.'}
           </Notice>
         )}
+        {windowsAlarms && (alarmIssue ? <Notice title="Check Windows alarms">
+          <p>{alarmIssue}</p>
+          <button className="link" onClick={() => window.location.reload()}>Reload and retry</button>
+        </Notice> : <p className="fine" role="status">{syncing ? 'Updating Windows alarms…' :
+          'Windows edition · Keep the PillKnows tray app running for alarms.'}</p>)}
         {content()}
         <footer>PillKnows does not give medical advice.</footer>
       </main>

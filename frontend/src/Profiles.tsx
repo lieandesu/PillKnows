@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Bell, Check, Pencil, Plus, Settings } from 'lucide-react'
 import { newProfile, type Care } from './care'
 import { Notice, Title } from './ui'
+import { windowsAlarms } from './windowsAlarms'
 
 // Two letters only when another profile starts with the same letter (Me / Mom).
 const initials = (name: string, all: { name: string }[]) =>
@@ -71,11 +72,18 @@ export function Preferences({ data, save }: Props) {
     <label className="between">Larger text
       <input type="checkbox" checked={data.large} onChange={e => save({ ...data, large: e.target.checked })} />
     </label>
+    {windowsAlarms ? <div className="stack">
+      <h3>Windows alarms</h3>
+      <p>Turn on Remind me in a schedule. Keep PillKnows in the Windows tray, stay signed in and keep this PC awake. You can close the browser.</p>
+      <p>Only dates, weekdays and times are copied outside the browser. Clearing browser data won’t remove these alarms. To clear them, close PillKnows tabs and choose Reset alarms from the tray icon.</p>
+      <p>Right-click the tray icon and choose Test alarm to check your sound.</p>
+    </div> : <>
     <button className="secondary" aria-pressed={data.notifications} onClick={toggle}>
       <Bell />{data.notifications ? 'Turn off browser alerts' : 'Enable browser alerts'}
     </button>
     {error && <Notice title="Alerts unavailable">{error}</Notice>}
     <p>Choose reminders on each schedule. This browser must stay open and running. Alerts may be delayed or blocked. Browser alerts omit names and medication details.</p>
+    </>}
     <p>Times follow the device clock. Check schedules if you change time zones.</p>
   </section>
 }

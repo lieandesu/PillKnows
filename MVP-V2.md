@@ -19,6 +19,7 @@ A check marks working features or completed implementation steps. Release checks
 
 - [x] Interactive ingredient visualization and cabinet animations
 - [x] Reminders while the app is running and optional browser alerts
+- [x] [Windows tray alarms](README.md#windows-alarms) for the local Windows edition with the browser closed
 - [x] Inventory estimates, low supply and expiration alerts
 - [x] History, corrections and seven-day summary
 

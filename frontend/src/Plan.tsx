@@ -4,6 +4,7 @@ import { dateText, localDate, remaining, repeats, timeText, uid, weekdays,
   type Entry, type Profile, type Schedule, type Supply } from './care'
 import { nameOf, summary } from './knowledge'
 import { Notice, Title } from './ui'
+import { windowsAlarms } from './windowsAlarms'
 
 type Props = { item: Entry; profile: Profile; save: (item: Entry) => void; cancel: () => void }
 const everyDay = [0, 1, 2, 3, 4, 5, 6]
@@ -13,7 +14,7 @@ export function PlanSummary({ plan }: { plan: Schedule }) {
     <b>{plan.times.map(timeText).join(' · ')}</b>
     <p>{plan.instructions}</p>
     <p>{repeats(plan)}</p>
-    {plan.remind && <small>Reminders on while the app is open</small>}
+    {plan.remind && <small>{windowsAlarms ? 'Windows alarm requested · Keep the tray app running' : 'Reminders on while the app is open'}</small>}
   </div>
 }
 
@@ -117,7 +118,9 @@ export function PlanEditor({ item, profile, save, cancel }: Props) {
     <label className="between"><Bell />Remind me
       <input type="checkbox" checked={remind} onChange={e => setRemind(e.target.checked)} />
     </label>
-    <p>Reminders need this app open and running. Browser alerts are optional in Settings.</p>
+    <p>{windowsAlarms
+      ? 'When you confirm, the Windows tray app saves the dates, days and times on this PC. It can ring with the browser closed while you’re signed in and the PC is awake.'
+      : 'Reminders need this app open and running. Browser alerts are optional in Settings.'}</p>
     {problem && <Notice title="Check the schedule">{problem}</Notice>}
     <button className="primary">Review schedule</button>
     {old && <button type="button" className="secondary" onClick={() => setStage('stop')}>Stop schedule</button>}
