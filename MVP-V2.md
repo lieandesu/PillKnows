@@ -56,6 +56,9 @@ three hosted attempts read only the ingredient and one timed out. Correcting the
 missing fields, saving, reloading and switching profiles worked. See the
 [full evaluation](docs/FINAL-EVALUATION-2026-12-23.md) for the Windows comparison.
 
+The [December 24 mobile browser checks](docs/MOBILE-CHECKS-2026-12-24.md) passed
+in Chromium and WebKit using generated labels and the local public build.
+
 **Next check** — Use a physical phone to scan the QR code and photograph real packages.
 Check every field, including all ingredients on a combination label. Confirm and save,
 reload, switch profiles and check a reminder with the app open.
