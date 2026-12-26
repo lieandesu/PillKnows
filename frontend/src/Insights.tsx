@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BookOpen, ChartNoAxesColumn, Download } from 'lucide-react'
 import { Connections } from './Map'
+import { demoId } from './demo'
 import { repeats, remaining, dateText, localDate, slotKey, timeText, type Entry, type Profile, type Status, type Slot } from './care'
 import { ingredientGroups, nameOf, summary } from './knowledge'
 import { LogActions, SupplyAlerts } from './Today'
@@ -31,7 +32,8 @@ export function Insights({ profile, now, log, open, learn, explore, evidence, ma
   open: (m: Entry) => void; learn: (name: string) => void; explore: () => void; evidence: () => void; map: () => void
 }) {
   const [limit, setLimit] = useState(10)
-  const recent = profile.history.filter(h => h.date >= localDate(now, -6) && h.date <= localDate(now) && !h.example)
+  const demo = profile.id === demoId
+  const recent = profile.history.filter(h => h.date >= localDate(now, -6) && h.date <= localDate(now) && (demo || !h.example))
   const tally = (status: Status) => recent.filter(h => h.status === status).length
   return <div className="stack">
     <Title>Insights</Title>
@@ -42,7 +44,8 @@ export function Insights({ profile, now, log, open, learn, explore, evidence, ma
       <span><b>{tally('Missed')}</b>Missed</span>
     </div>
     <p>{recent.length ? Math.round(100 * tally('Taken') / recent.length) + '% of recorded times marked taken.' :
-      'No personal records this week.'} Unrecorded times and examples are excluded.</p>
+      demo ? 'No practice records this week.' : 'No personal records this week.'} {demo
+        ? 'Only recorded practice times are included.' : 'Unrecorded times and examples are excluded.'}</p>
     <SupplyAlerts profile={profile} open={open} now={now} />
     {ingredientGroups(profile.items).some(g => g.items.length > 1)
       ? <Connections items={profile.items} open={open} learn={learn} />

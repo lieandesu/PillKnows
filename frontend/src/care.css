@@ -14,6 +14,18 @@ nav .scanNav svg { display: block }
   text-align: left;
 }
 .activeCare { margin-bottom: 16px; max-width: 100% }
+.demoStart {
+  grid-column: 1/-1; padding: 12px 14px; text-align: left; gap: 12px;
+  color: var(--green); background: var(--white); border-radius: 18px; box-shadow: var(--shade);
+}
+.demoStart span { flex: 1 }
+.demoStart small { display: block; font-weight: 500 }
+.demoBar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  margin-bottom: 16px; padding: 2px 12px; border-radius: 16px; background: #ffedc7;
+}
+.demoBar .link { padding-inline: 0; color: #694116 }
+.demoActions { gap: 10px }
 .person { padding-left: 6px; max-width: 54%; gap: 7px }
 .person span,.profileLine .thumb {
   background: #ffda94;

@@ -22,6 +22,14 @@ The catalog contains 80 formulations under 68 product names. It does not cover e
 Philippine OTC product.
 Keep the laptop setup below as a fallback for Windows OCR or limited connectivity.
 
+## Preloaded demo profile
+
+On a build with **Try demo profile**, select it on Today or under Profiles.
+Choose **Open demo cabinet** to browse five saved labels, or **Compare my labels → Compare**
+to see the overlap in the first two. Under **Insights**, correct a practice record
+to show the summary changing. Use **Profiles → Reset demo** between judges or
+**Exit demo** to discard demo changes. The reminder preview sets no alarms.
+
 ## Temporary remote fallback with Windows OCR
 
 On this Windows laptop double-click **Start-Remote.cmd** before judging.

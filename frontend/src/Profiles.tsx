@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Bell, Check, Pencil, Plus, Settings } from 'lucide-react'
+import { Bell, Check, Pencil, Plus, RotateCcw, Settings, Users } from 'lucide-react'
 import { newProfile, type Care } from './care'
 import { Notice, Title } from './ui'
 import { windowsAlarms } from './windowsAlarms'
@@ -10,7 +10,16 @@ const initials = (name: string, all: { name: string }[]) =>
 
 type Props = { data: Care; save: (next: Care) => boolean }
 
-export function Profiles({ data, save, settings }: Props & { settings: () => void }) {
+export function DemoProfile({ reset }: { reset: () => void }) {
+  return <div className="stack">
+    <Title>Demo settings</Title>
+    <p>Practice with five example labels and a week of fictional records. Changes stay in this tab until you exit or reset the demo.</p>
+    <p>Demo schedules won’t trigger alarms. Your personal profiles and reminders stay separate.</p>
+    <button className="primary" onClick={reset}><RotateCcw />Reset demo</button>
+  </div>
+}
+
+export function Profiles({ data, save, settings, startDemo }: Props & { settings: () => void; startDemo: () => void }) {
   const [editing, setEditing] = useState<string>()
   const [name, setName] = useState('')
   const [error, setError] = useState('')
@@ -50,6 +59,7 @@ export function Profiles({ data, save, settings }: Props & { settings: () => voi
         <button className="primary">{editing ? 'Save name' : 'Create profile'}</button>
         <button type="button" className="link" onClick={() => setEditing(undefined)}>Cancel</button>
       </form>}
+    <button className="secondary" onClick={startDemo}><Users />Try demo profile</button>
     <button className="secondary" onClick={settings}>Settings &amp; privacy</button>
     <p>Anyone with access to this browser can open all profiles. Use a nickname on shared devices.</p>
   </div>

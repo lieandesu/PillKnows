@@ -10,11 +10,12 @@ import { useEffect, useRef, useState } from 'react'
 import './care.css'
 import { ChartNoAxesColumn, ArrowLeft, ScanLine, Users, House, PanelsTopLeft } from 'lucide-react'
 import { initialCare, loadCare, writeCare } from './cabinet'
+import { createDemo, loadDemo, storeDemo } from './demo'
 import { record, uid, type Care, type Entry, type Profile, type Slot, type Status } from './care'
 import { PlanEditor, StockEditor, ManageMedicine } from './Plan'
 import { Today } from './Today'
 import { Insights } from './Insights'
-import { Profiles, Preferences } from './Profiles'
+import { DemoProfile, Profiles, Preferences } from './Profiles'
 import { Reminders } from './Reminders'
 import { syncWindows, windowsAlarms } from './windowsAlarms'
 import { CabinetScreen } from './CabinetScreen'
@@ -53,6 +54,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('Today')
   const [pages, setPages] = useState<Page[]>([])
   const [stored, setStored] = useState(read)
+  const [demo, setDemo] = useState(loadDemo)
   const [alarmIssue, setAlarmIssue] = useState('')
   const [syncing, setSyncing] = useState(false)
   const latest = useRef(0)
@@ -79,7 +81,7 @@ export default function App() {
     return () => window.removeEventListener('focus', refresh)
   }, [])
   const data = stored ?? initialCare()
-  const profile = data.profiles.find(p => p.id === data.active)!
+  const profile = demo ?? data.profiles.find(p => p.id === data.active)!
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
     const refresh = () => setNow(new Date())
@@ -116,10 +118,27 @@ export default function App() {
     }
   }
   function saveProfile(next: Profile) {
+    if (demo) {
+      storeDemo(next)
+      setDemo(next)
+      return true
+    }
     return persist({ ...data, profiles: data.profiles.map(p => p.id === next.id ? next : p) })
   }
+  function changeDemo(next: Profile | null) {
+    storeDemo(next)
+    setDemo(next)
+    setRecent([])
+    setChange(undefined)
+    go('Today')
+  }
+  function startDemo() { changeDemo(createDemo(new Date())) }
   function switchProfile(next: Care) {
     if (!persist(next)) return false
+    if (demo) {
+      changeDemo(null)
+      return true
+    }
     if (next.active !== profile.id) {
       setRecent([])
       setChange(undefined)
@@ -333,6 +352,7 @@ export default function App() {
     switch (tab) {
       case 'Today':
         return <Today key={homeKey} profile={profile} now={now} open={open} log={log} quick={scanner(true)}
+          startDemo={startDemo} cabinet={() => go('Cabinet')} compare={compareLabels}
           scan={() => go('Scan')} profiles={() => go('Profiles')} schedule={() => push({ page: 'choose' })} />
       case 'Scan': return scanner()
       case 'Cabinet':
@@ -341,7 +361,8 @@ export default function App() {
         return <Insights profile={profile} now={now} open={open} learn={learn} log={log}
           explore={() => push({ page: 'explore' })} evidence={() => push({ page: 'evidence' })} map={showMap} />
       case 'Profiles':
-        return <Profiles data={data} save={switchProfile} settings={() => push({ page: 'settings' })} />
+        return demo ? <DemoProfile reset={startDemo} /> :
+          <Profiles data={data} save={switchProfile} startDemo={startDemo} settings={() => push({ page: 'settings' })} />
     }
   }
   return (
@@ -358,7 +379,8 @@ export default function App() {
         <Package medicine={change.item}/>{change.remove?'Removed from cabinet':'Added to cabinet'}
       </div>}
       <Reminders data={data} now={now} view={p => {
-        if (p.id === profile.id) go('Today')
+        if (demo && p.id === data.active) changeDemo(null)
+        else if (p.id === profile.id) go('Today')
         else switchProfile({ ...data, active: p.id })
       }} />
       <header>
@@ -386,15 +408,18 @@ export default function App() {
         </div>
       </header>
       <main key={page?.page ?? tab} className={!page && (tab === 'Scan' || tab === 'Today') ? 'home' : ''} ref={main} tabIndex={-1}>
-        {(page || tab !== 'Today') && tab !== 'Profiles' && <button className="activeCare" onClick={() => go('Profiles')}>
+        {demo ? <div className="demoBar">
+          <button className="link" onClick={() => go('Profiles')}><Users size={19} />Demo profile</button>
+          <button className="link" onClick={() => changeDemo(null)}>Exit demo</button>
+        </div> : (page || tab !== 'Today') && tab !== 'Profiles' && <button className="activeCare" onClick={() => go('Profiles')}>
           <Users size={19} />Care for {profile.name}
         </button>}
-        {(problem || stored === null) && (
+        {(problem || (!demo && stored === null)) && (
           <Notice title="Cabinet storage unavailable">
             {problem || 'This browser’s saved data is blocked or damaged. You can still explore labels.'}
           </Notice>
         )}
-        {windowsAlarms && (alarmIssue ? <Notice title="Check Windows alarms">
+        {windowsAlarms && !demo && (alarmIssue ? <Notice title="Check Windows alarms">
           <p>{alarmIssue}</p>
           <button className="link" onClick={() => window.location.reload()}>Reload and retry</button>
         </Notice> : <p className="fine" role="status">{syncing ? 'Updating Windows alarms…' :

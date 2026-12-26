@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, CalendarDays, Check, ChevronRight, CircleAlert, Clock3, Plus, TriangleAlert } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Bell, CalendarDays, Check, ChevronRight, CircleAlert, Clock3, PanelsTopLeft, Plus, TriangleAlert, Users } from 'lucide-react'
+import { demoId } from './demo'
 import { Package } from './Artwork'
 import { alerts, dateText, localDate, minute, slotKey, timeline, timeText, weekdays,
   type Entry, type Profile, type Slot, type Status } from './care'
@@ -54,11 +55,14 @@ export function LogActions({ slot, log }: { slot: Slot; log: (slot: Slot, status
   </div>
 }
 
-export function Today({ profile, now, open, log, scan, schedule, quick, profiles }: {
+export function Today({ profile, now, open, log, scan, schedule, quick, profiles, startDemo, cabinet, compare }: {
   profile: Profile; now: Date; open: (m: Entry) => void; log: (slot: Slot, status: Status | null) => void
   scan: () => void; schedule: () => void; quick: ReactNode; profiles: () => void
+  startDemo: () => void; cabinet: () => void; compare?: () => void
 }) {
   const [offset, setOffset] = useState(0)
+  const [preview, setPreview] = useState(false)
+  const demo = profile.id === demoId
   const today = localDate(now)
   const date = localDate(now, offset)
   const selected = new Date(date + 'T12:00')
@@ -72,7 +76,7 @@ export function Today({ profile, now, open, log, scan, schedule, quick, profiles
   return <div className="stack today">
     <div className="between todayTop">
       <h1>{dateLabel}</h1>
-      <button className="person" onClick={profiles}><span>{profile.name[0].toUpperCase()}</span>{profile.name}<ChevronRight size={17}/></button>
+      {!demo && <button className="person" onClick={profiles}><span>{profile.name[0].toUpperCase()}</span>{profile.name}<ChevronRight size={17}/></button>}
     </div>
     <div className="dayBar">
       <button className="icon" aria-label="Previous day" onClick={() => setOffset(offset - 1)}><ArrowLeft /></button>
@@ -89,11 +93,22 @@ export function Today({ profile, now, open, log, scan, schedule, quick, profiles
             </>}
           </div>
           <CalendarArt day={selected} />
+          {empty && !demo && <button className="demoStart" onClick={startDemo}>
+            <Users /><span>Try demo profile<small>5 medicines · 7 days of history</small></span><ChevronRight />
+          </button>}
           {!empty && <div className="counts">
             <span><b>{taken}</b> Taken</span><span><b>{skipped}</b> Skipped</span><span><b>{missed}</b> Missed</span>
           </div>}
         </section>
-        {quick}
+        {demo ? <div className="stack demoActions">
+          <button className="primary" onClick={cabinet}><PanelsTopLeft />Open demo cabinet</button>
+          {compare && <button className="secondary" onClick={compare}>Compare my labels</button>}
+          {preview ? <div className="panel stack" role="status">
+            <b>Scheduled now · Demo reminder</b>
+            <p>This is a preview. Demo schedules won’t set alarms.</p>
+            <button className="link" onClick={() => setPreview(false)}>Dismiss</button>
+          </div> : <button className="link" onClick={() => setPreview(true)}><Bell />Preview reminder</button>}
+        </div> : quick}
         <SupplyAlerts profile={profile} now={now} open={open} />
       </div>
       <section className="stack scheduleList">

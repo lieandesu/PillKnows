@@ -64,9 +64,12 @@ export const examples = ['Biogesic', 'Tempra Forte', 'Bioflu', 'Neozep Forte'].m
   seed.products.find(p => p.name === name && p.dosage_form === 'tablet' && p.status === 'VERIFIED')!,
 )
 export function exampleLabel(name: string): Medicine {
-  const product = examples.find(p => p.name === name)!
+  return catalogLabel(examples.find(p => p.name === name)!)
+}
+
+export function catalogLabel(product: typeof seed.products[number]): Medicine {
   return {
-    product_name: product.name, dosage_form: 'Tablet',
+    product_name: product.name, dosage_form: product.dosage_form[0].toUpperCase() + product.dosage_form.slice(1),
     ingredients: product.ingredients.map(i => ({
       ...i, name: i.name[0].toUpperCase() + i.name.slice(1).replace(/hcl$/, 'HCl'), raw_text: null,
     })),

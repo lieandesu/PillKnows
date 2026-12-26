@@ -47,7 +47,7 @@ function validEntry(item: Entry) {
     && typeof stock.batch === 'string' && typeof stock.since === 'string'))
 }
 
-function validProfile(p: Profile) {
+export function validProfile(p: Profile) {
   return typeof p.id === 'string' && typeof p.name === 'string'
     && Array.isArray(p.items) && p.items.every(validEntry)
     && Array.isArray(p.history) && p.history.every(h => typeof h.name === 'string'

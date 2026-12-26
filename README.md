@@ -10,6 +10,14 @@ save the medicine. PillKnows does not give medical advice.
 See the [progress checklist](MVP-V2.md), [final evaluation](docs/FINAL-EVALUATION-2026-12-23.md)
 and [three-minute demo script](docs/PillKnows-3-minute-demo.md).
 
+**Try the demo without typing.** Choose **Try demo profile** on an empty Today screen
+or under **Profiles**. Open the cabinet to see five catalog labels, or choose
+**Compare my labels → Compare** to find the shared ingredient in Biogesic and Bioflu.
+The demo includes two practice schedules, seven days of fictional records, supply
+alerts and a reminder preview. Demo schedules never set browser or Windows alarms.
+Changes stay in this tab across reloads. **Profiles → Reset demo** restores the
+examples. **Exit demo** discards demo changes and returns to your personal profile.
+
 The December 23 evaluation found inconsistent photo recognition on the hosted site.
 Use the sample labels for a guided demo. When scanning, check every line against the
 package and use manual entry if the reader times out. Physical-phone testing is still open.
@@ -29,7 +37,7 @@ package and use manual entry if the reader times out. Physical-phone testing is 
    Estimated supply assumes the same quantity per Taken record. A recount starts a new balance.
    Expiration alerts appear within 30 days of the entered date.
 6. **Insights** shows ingredient connections, corrections, a seven-day summary of recorded
-   statuses and a private text export. The percentage excludes examples and unrecorded times.
+   statuses and a private text export. Personal summaries exclude examples and unrecorded times.
    Explore and Evidence are also available here.
 
 The first successful save migrates the previous local cabinet to **Me** at the same site address.
